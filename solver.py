@@ -1,4 +1,5 @@
 import random, time
+from itertools import combinations
 import numpy as np
 from scipy.stats import t as student_t
 from model import read, sequences
@@ -106,6 +107,28 @@ def solve(b, req, old=None, now=-1, progress=None, variant="full"):
     seen = set()
     failed = None
     leaders = []
+    frontier = {}
+
+    def retain(row):
+        value, plan, report, change = row
+        projects = frozenset(k for k, ids in b.orders.items() if all(i in plan for i in ids))
+        point = (report["robustness"], report["net_utility"], report["wellness"],
+                 -change, -report["cvar_95_loss"])
+
+        def dominates(a, b):
+            return a != b and all(x >= y for x, y in zip(a, b))
+
+        if projects in frontier and frontier[projects][1][0] >= value:
+            return
+        if any(dominates(q, point) for q, _ in frontier.values()):
+            return
+        for key, (q, _) in list(frontier.items()):
+            if dominates(point, q):
+                del frontier[key]
+        frontier[projects] = point, row
+        if len(frontier) > 8:
+            del frontier[min(frontier, key=lambda k: frontier[k][1][0])]
+
     guard = min(budget * 0.24, max(0.20, size * 0.003))
 
     def consider(plan):
@@ -126,6 +149,7 @@ def solve(b, req, old=None, now=-1, progress=None, variant="full"):
                 - ch * 100
             )
         leaders.append((value, plan, report, ch))
+        retain(leaders[-1])
         leaders.sort(key=lambda row: -row[0])
         del leaders[5:]
         if value > high:
@@ -212,24 +236,48 @@ def solve(b, req, old=None, now=-1, progress=None, variant="full"):
             )
             if patch and time.monotonic() < deadline - guard:
                 consider(patch)
-        # Price one optional project at a time against the protected core.
+        # Rebuild the calendar from the retained projects. Inserting a
+        # concatenated pair backtracks both projects if the second fails.
         core = best[0]
-        for p in b.d["projects"]:
-            if time.monotonic() >= deadline - guard:
-                break
-            ids = b.orders[p["project_id"]]
-            if p["mandatory"] or any(i in core for i in ids):
-                continue
-            extra = Search(b, {}, now, profile, seed, 6, deadline, fatigue)
-            for i, x in core.items():
+        optional = [p["project_id"] for p in b.d["projects"]
+                    if not p["mandatory"] and not p.get("_opp")]
+        missing = [k for k in optional if all(i not in core for i in b.orders[k])]
+        selected = [k for k in optional if all(i in core for i in b.orders[k])]
+
+        def extend(base, projects):
+            extra = Search(b, {}, now, profile, seed, 6, deadline - guard, fatigue)
+            for i, x in base.items():
                 extra.plan[i] = x
                 extra.book(x)
-                extra.buffers[i] = max(
-                    0, int(b.dur[i, x["mode_id"]][5] - (x[E] - x[S]))
-                )
-            extra.left = 22
+                extra.buffers[i] = max(0, int(b.dur[i, x["mode_id"]][5] - (x[E] - x[S])))
+            ids = [i for k in projects for i in b.orders[k]]
+            extra.left = max(22, 2 * len(ids))
             if extra.insert(ids, 0, 6):
-                consider(dict(sorted(extra.plan.items(), key=lambda pair: pair[1][S])))
+                result = dict(sorted(extra.plan.items(), key=lambda pair: pair[1][S]))
+                consider(result)
+                return result
+
+        growing = core
+        for k in missing:
+            if time.monotonic() >= deadline - guard:
+                break
+            single = extend(core, [k])
+            if growing is core:
+                growing = single or growing
+            else:
+                growing = extend(growing, [k]) or growing
+        for drop in selected:
+            base = {i: x for i, x in core.items() if i not in b.orders[drop]}
+            for pair in combinations(missing, 2):
+                if time.monotonic() >= deadline - guard:
+                    break
+                extend(base, pair)
+    # Keep alternative portfolios in the paired race alongside strong
+    # timing variants of the same portfolio.
+    for _, row in frontier.values():
+        if not any(row[1] is other[1] for other in leaders):
+            leaders.append(row)
+    leaders.sort(key=lambda row: -row[0])
     if not best:
         if time.monotonic() >= deadline:
             raise Budget()
@@ -307,6 +355,7 @@ def solve(b, req, old=None, now=-1, progress=None, variant="full"):
         fatigue_bonus_enabled=fatigue,
         metadata=dict(
             solver_engine="CHRONOS • calendar search + paired scenario repair",
+            portfolios=[sorted(k) for k in frontier],
             selection=race,
             iterations=iters,
             nodes=nodes,
