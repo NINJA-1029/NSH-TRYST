@@ -460,10 +460,7 @@ def inject_events(req):
     return dict(
         status="applied",
         current_time_min=now,
-        locked_activity_count=sum(
-                    x.get("realized_start_min", x[S]) is not None and x[S] <= now
-                    for x in plan.values()
-                ),
+        locked_activity_count=sum(x[S] <= now for x in plan.values()),
         affected_active_ids=affected,
         events_accepted=accepted,
         events_rejected=rejected,
