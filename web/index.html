@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CHRONOS · Mission control</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <div class="brand">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="13" stroke="#f3faff" stroke-width="3" />
+            <ellipse
+              cx="20"
+              cy="20"
+              rx="21"
+              ry="6"
+              transform="rotate(-37 20 20)"
+              stroke="#5fe6ba"
+              stroke-width="2.6"
+            />
+            <circle cx="33" cy="8" r="3" fill="#5fe6ba" /></svg
+          >CHRONOS
+        </div>
+        <nav>
+          <button data-tab="timeline" class="active">Timeline</button
+          ><button data-tab="network">Projects</button
+          ><button data-tab="resources">Resources</button
+          ><button data-tab="audit">Audit log</button>
+        </nav>
+        <div class="status"><i></i><span id="signal">Connecting</span></div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="heading">
+        <div>
+          <div class="eyebrow" id="sub">ORBITAL OPERATIONS</div>
+          <h1 id="title">Mission timeline</h1>
+        </div>
+        <div class="controls">
+          <select id="scenario" aria-label="Scenario">
+            <option value="starter">Starter · T1</option>
+            <option value="synthetic">Synthetic · T2 scale</option>
+            <option value="file">Load file…</option></select
+          ><input hidden type="file" id="file" accept=".json" />
+          <button id="reset">Reset</button
+          ><button
+            id="configure"
+            title="Plan settings"
+            aria-label="Plan settings"
+          >
+            ⚙
+          </button>
+          <button id="run">Optimize</button
+          ><button class="primary" id="inject">＋ Inject event</button>
+        </div>
+      </section>
+      <div id="message" role="status"></div>
+      <section id="metrics"></section>
+      <div id="diff"></div>
+      <div id="page"></div>
+      <footer>
+        CHRONOS &nbsp; / &nbsp; RAMS 1.0
+        <span>Local processing &nbsp; · &nbsp; Mission time in UTC</span>
+      </footer>
+    </main>
+    <dialog id="modal">
+      <div class="row">
+        <h2 id="modalTitle"></h2>
+        <button onclick="this.closest('dialog').close()" aria-label="Close">
+          ✕
+        </button>
+      </div>
+      <form id="editor"></form>
+    </dialog>
+    <script src="/app.js"></script>
+  </body>
+</html>
