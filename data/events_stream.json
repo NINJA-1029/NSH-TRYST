@@ -1,0 +1,210 @@
+{
+  "scenario_id": "T1-STARTER-4C4D60A",
+  "events": [
+    {
+      "event_id": "E1",
+      "time_min": 625,
+      "event_type": "ACTIVITY_OVERRUN",
+      "payload": {
+        "activity_id": "BIO-01-PREP",
+        "actual_end": 670,
+        "overrun_min": 45
+      }
+    },
+    {
+      "event_id": "E2",
+      "time_min": 1800,
+      "event_type": "RESOURCE_OUTAGE",
+      "payload": {
+        "resource_id": "GLOVEBOX_1",
+        "start": 1800,
+        "end": 2010
+      }
+    },
+    {
+      "event_id": "E3",
+      "time_min": 2760,
+      "event_type": "OPPORTUNISTIC_SCI",
+      "payload": {
+        "project_def": {
+          "project_id": "P-OPP-01",
+          "name": "Solar Flare Particle Capture",
+          "mandatory": false,
+          "priority_weight": 110,
+          "omission_penalty": 0,
+          "release_min": 2760,
+          "due_min": 5040,
+          "activities": [
+            {
+              "activity_id": "OPP-01-CONFIG",
+              "zone": "CUPOLA",
+              "preemptible": false,
+              "same_shift": true,
+              "load_kappa": 1.0,
+              "tags": [],
+              "latent_factor": null,
+              "rho": 0.0,
+              "modes": [
+                {
+                  "mode_id": "STD",
+                  "crew_count": 1,
+                  "skills": [
+                    "ENG"
+                  ],
+                  "duration_dist": {
+                    "type": "mpert",
+                    "params": {
+                      "a": 25,
+                      "m": 35,
+                      "b": 55,
+                      "lambda": 4.0
+                    }
+                  },
+                  "unary_resources": [],
+                  "cumulative": {
+                    "POWER_BUS_A": 0.6
+                  },
+                  "consumables": {},
+                  "failure_prob": 0.0
+                }
+              ]
+            },
+            {
+              "activity_id": "OPP-01-CAPTURE",
+              "zone": "CUPOLA",
+              "preemptible": false,
+              "same_shift": true,
+              "load_kappa": 1.0,
+              "tags": [],
+              "latent_factor": null,
+              "rho": 0.0,
+              "modes": [
+                {
+                  "mode_id": "STD",
+                  "crew_count": 1,
+                  "skills": [
+                    "ROBOTICS"
+                  ],
+                  "duration_dist": {
+                    "type": "mpert",
+                    "params": {
+                      "a": 50,
+                      "m": 65,
+                      "b": 100,
+                      "lambda": 4.0
+                    }
+                  },
+                  "unary_resources": [],
+                  "cumulative": {
+                    "POWER_BUS_A": 1.4
+                  },
+                  "consumables": {},
+                  "failure_prob": 0.0
+                }
+              ]
+            },
+            {
+              "activity_id": "OPP-01-DOWN",
+              "zone": "NOD_CORE",
+              "preemptible": false,
+              "same_shift": true,
+              "load_kappa": 1.0,
+              "tags": [],
+              "latent_factor": "COMM_DEGRADATION",
+              "rho": 0.3,
+              "modes": [
+                {
+                  "mode_id": "STD",
+                  "crew_count": 1,
+                  "skills": [
+                    "ROBOTICS"
+                  ],
+                  "duration_dist": {
+                    "type": "mpert",
+                    "params": {
+                      "a": 30,
+                      "m": 40,
+                      "b": 60,
+                      "lambda": 4.0
+                    }
+                  },
+                  "unary_resources": [],
+                  "cumulative": {
+                    "POWER_BUS_A": 0.5,
+                    "DOWNLINK_KU": 900
+                  },
+                  "consumables": {},
+                  "failure_prob": 0.0
+                }
+              ],
+              "window_id": "COMMS_KU"
+            }
+          ],
+          "temporal_constraints": [
+            {
+              "src": "OPP-01-CONFIG",
+              "tgt": "OPP-01-CAPTURE",
+              "type": "FS",
+              "min_lag_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 0,
+                  "m": 0,
+                  "b": 0,
+                  "lambda": 4.0
+                }
+              },
+              "same_day": true,
+              "perishable": false,
+              "max_lag": 120
+            },
+            {
+              "src": "OPP-01-CAPTURE",
+              "tgt": "OPP-01-DOWN",
+              "type": "FS",
+              "min_lag_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 0,
+                  "m": 0,
+                  "b": 0,
+                  "lambda": 4.0
+                }
+              },
+              "same_day": false,
+              "perishable": false,
+              "max_lag": null
+            }
+          ]
+        },
+        "expiry": 5040
+      }
+    },
+    {
+      "event_id": "E4",
+      "time_min": 2880,
+      "event_type": "CREW_UNAVAILABLE",
+      "payload": {
+        "crew_id": "C02",
+        "start": 2880,
+        "end": 4320,
+        "reason": "ILLNESS_STAND_DOWN"
+      }
+    },
+    {
+      "event_id": "E5",
+      "time_min": 4320,
+      "event_type": "POWER_DERATING",
+      "payload": {
+        "resource_id": "POWER_BUS_A",
+        "profile": [
+          {
+            "start": 4680,
+            "end": 5040,
+            "capacity": 9.0
+          }
+        ]
+      }
+    }
+  ]
+}
