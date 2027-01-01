@@ -22,17 +22,31 @@ def interrupt(d, b, plan, i, now, start, after, fault, faults):
         d.setdefault("_restart", {})[i] = after
     else:
         cp = a.get("checkpoints", [])
-        elapsed = pause - x[S]
-        saved = max([0] + [v for v in cp if v <= elapsed]) if cp else elapsed
-        if start > now:
-            saved = max(saved, now - x[S])
-            pause = x[S] + saved
-            if prefix:
-                prefix[-1]["end"] = pause
+        # Only the last reservation can add new progress. Earlier segments
+        # may include discarded work and setup time after a handover.
+        segment = spans(x)[-1]
+        base = segment.get("saved_min", 0)
+        overhead = segment.get("overhead_min", 0)
+        elapsed = max(0, pause - segment["start"])
+        productive = base + max(0, elapsed - overhead)
+        saved = max([base] + [v for v in cp if v <= productive]) if cp else productive
+        checkpoint = segment["start"] + overhead + saved - base
+        # With no reachable future checkpoint, work until the outage and
+        # discard the unsaved portion. Never truncate an executed prefix.
+        if start > now and saved > base and now <= checkpoint <= pause:
+            pause = checkpoint
+            prefix[-1]["end"] = pause
+            productive = saved
+        total = base + x[E] - segment["start"] - overhead
+        resume_cost = a.get("resume_overhead_min", 10)
         d.setdefault("_resume", {})[i] = dict(
             mode_id=x["mode_id"],
             segments=prefix,
-            remaining=x[E] - x[S] - saved + a.get("resume_overhead_min", 10),
+            productive_min=productive,
+            saved_min=saved,
+            lost_min=productive - saved,
+            overhead_min=resume_cost,
+            remaining=total - saved + resume_cost,
             after=max(pause, after),
         )
     if prefix and prefix[-1]["end"] > prefix[-1]["start"]:
@@ -78,7 +92,8 @@ def apply(d, b, plan, event, now, faults):
                 and s < x[E]
                 and r
                 in (
-                    x["crew_ids"]
+                    [c for g in spans(x) if g["end"] > max(s, now)
+                     and g["start"] < h for c in g["crew_ids"]]
                     if crew
                     else x["resource_locks"] + list(b.mode(x)["cumulative"])
                 )
