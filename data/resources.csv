@@ -1,0 +1,9 @@
+resource_id,class,capacity,zone,notes
+GLOVEBOX_1,UNARY,1,LAB_BIO,Shared sterile life-science enclosure
+CENTRIFUGE_1,UNARY,1,LAB_BIO,Refrigerated sample centrifuge
+ROBOT_ARM_1,UNARY,1,NODE_EXT,External/internal robotic manipulation console
+AIRLOCK_1,UNARY,1,AIRLOCK_1,Crew airlock and suit servicing stand
+POWER_BUS_A,CUMULATIVE,18.0,STATION,kW nominal; drops to 11.5 kW during orbital eclipse
+DOWNLINK_KU,CUMULATIVE,2000,STATION,kbps shared by all comms and downlink tasks
+REAGENT_KITS,CONSUMABLE,40,LAB_BIO,Single-use sterile assay reagent packs
+EVA_O2_KG,CONSUMABLE,12,AIRLOCK_1,Suit oxygen reserve; no resupply in this scenario
