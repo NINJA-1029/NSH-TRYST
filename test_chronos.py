@@ -76,6 +76,32 @@ class MathTests(unittest.TestCase):
 
 
 class API(unittest.TestCase):
+    def test_delayed_dispatch(self):
+        from copy import deepcopy
+        d = small()
+        project = d["projects"][0]
+        first = project["activities"][0]
+        key = first["activity_id"]
+        project["activities"].append(dict(deepcopy(first), activity_id="NEXT"))
+        edge = starter()["projects"][0]["temporal_constraints"][0]
+        project["temporal_constraints"] = [dict(edge, tgt="NEXT")]
+        for steps in ([451], [400, 50, 1]):
+            self.post("scenario/load", d)
+            self.post("schedule/optimize", dict(iterations=1))
+            for delta in steps:
+                result = self.post("simulate/step", dict(
+                    delta_min=delta, realized_durations={key: 120}))
+            self.assertEqual(result["active_ids"], [key])
+            snap = self.get("visualization/snapshot")
+            task = next(x for x in snap["assignments"] if x["activity_id"] == "NEXT")
+            self.assertIsNone(task["realized_start_min"])
+            event = self.event("CREW_UNAVAILABLE", 452, dict(
+                crew_id=task["crew_ids"][0], start=452, end=500, reason="sick"))
+            self.assertEqual(event["locked_activity_count"], 1)
+            self.assertNotIn("NEXT", event["affected_active_ids"])
+            result = self.post("simulate/step", dict(delta_min=57))
+            self.assertNotIn("NEXT", result["active_ids"])
+
     def setUp(self):
         self.client = TestClient(main.app)
 

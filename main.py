@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 from fastapi.staticfiles import StaticFiles
 from solver import Budget, NoPlan, solve
-from planner import S, E
+from planner import started, S, E
 from model import Model, starter, read, require
 from simulation import evaluate, Samples
 from insights import explain, snapshot
@@ -300,6 +300,29 @@ def assess(req: dict):
         return result
 
 
+def dispatch(plan, now, actual):
+    metrics, clock = evaluate(
+        state.b,
+        plan,
+        Samples(state.b, 1, 0),
+        state.profile,
+        state.now,
+        state.fatigue,
+        actual,
+        state.policy,
+    )
+    for i, (s, h) in clock.items():
+        x = plan[i]
+        if started(x, state.now) and x[E] <= state.now:
+            continue
+        x["realized_start_min"] = s if s <= now else None
+        if s > now:
+            continue
+        x[S] = x["earliest_dispatch_min"] = s
+        x[E] = h
+    return metrics
+
+
 def inject_events(req):
     state.active()
     now = req["current_time_min"]
@@ -308,6 +331,8 @@ def inject_events(req):
     )
     d = deepcopy(state.source)
     plan = deepcopy(state.plan)
+    if now > state.now and any("realized_start_min" in x for x in plan.values()):
+        dispatch(plan, now, {})
     b = state.b
     accepted = []
     rejected = []
@@ -342,7 +367,7 @@ def inject_events(req):
     return dict(
         status="applied",
         current_time_min=now,
-        locked_activity_count=sum(x[S] <= now for x in plan.values()),
+        locked_activity_count=sum(started(x, now) for x in plan.values()),
         affected_active_ids=affected,
         events_accepted=accepted,
         events_rejected=rejected,
@@ -383,22 +408,7 @@ def step(req: dict):
             ),
             "Invalid durations",
         )
-        metrics, clock = evaluate(
-            state.b,
-            state.plan,
-            Samples(state.b, 1, 0),
-            state.profile,
-            state.now,
-            state.fatigue,
-            actual,
-            state.policy,
-        )
-        for i, (s, h) in clock.items():
-            x = state.plan[i]
-            if x[E] <= state.now or s > now:
-                continue
-            x[S] = x["earliest_dispatch_min"] = s
-            x[E] = h
+        metrics = dispatch(state.plan, now, actual)
         state.now = now
         if stream:
             inject_events(
@@ -431,9 +441,9 @@ def step(req: dict):
             current_time_min=now,
             requires_replan=bool(state.pending),
             completed_ids=[
-                i for i, x in state.plan.items() if x[E] <= now and not x.get("failed")
+                i for i, x in state.plan.items() if started(x, now) and x[E] <= now and not x.get("failed")
             ],
-            active_ids=[i for i, x in state.plan.items() if x[S] <= now < x[E]],
+            active_ids=[i for i, x in state.plan.items() if started(x, now) and now < x[E]],
             failed_ids=[i for i, x in state.plan.items() if x.get("failed")],
             violations=list(metrics["hard_violation_breakdown"]) + state.faults,
         )

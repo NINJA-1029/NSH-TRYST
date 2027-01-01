@@ -8,11 +8,17 @@ S = "planned_start_min"
 E = "planned_end_min"
 
 
+def started(x, now):
+    # Direct event replay uses reservations until dispatch has run.
+    start = x.get("realized_start_min", x[S])
+    return start is not None and start <= now
+
+
 def churn(old, plan, now, profile):
     p = profile["point_penalties"]
     total = n = 0
     for i, x in old.items():
-        if x[S] <= now:
+        if started(x, now):
             continue
         n += 1
         y = plan.get(i)
@@ -50,7 +56,7 @@ class Search:
         self.failed = None
         for i, x in old.items():
             if (
-                x[S] <= now
+                started(x, now)
                 and i not in b.d.get("_resume", {})
                 and i not in b.d.get("_restart", {})
             ):
