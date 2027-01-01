@@ -76,6 +76,19 @@ def next_open(f, d, H):
     ]
 
 
+def overload_hits(over, rows, sl):
+    """Count overloaded minutes in each half-open reservation."""
+    n, horizon = over.shape
+    counts = np.zeros((n, horizon + 1), dtype=np.int32)
+    np.cumsum(over, axis=1, out=counts[:, 1:])
+    idx = np.arange(n)
+    for left, right, demand, task in rows:
+        if demand > 0:
+            lo = left[sl].clip(0, horizon)
+            hi = right[sl].clip(0, horizon)
+            yield task, counts[idx, hi] > counts[idx, lo]
+
+
 def evaluate(
     b,
     plan,
@@ -270,9 +283,8 @@ def evaluate(
             bad = over.any(axis=1)
             if bad.any():
                 breakdown["HC-06"][sl] |= bad
-                t = over.argmax(axis=1)
-                for l, h, q, i in rows:
-                    fail[i][sl] |= bad & (l[sl] <= t) & (h[sl] > t)
+                for task, hits in overload_hits(over, rows, sl):
+                    fail[task][sl] |= hits
     utility = np.zeros(n)
     for p in b.d["projects"]:
         ids = b.orders[p["project_id"]]
