@@ -93,6 +93,10 @@ def writing():
         # Publish one detached object. Readers retain their original revision
         # while a writer changes the live mission.
         state.preview = None
+        if state.plan_revision == committed.plan_revision and (
+            state.now != committed.now or state.plan != committed.plan
+        ):
+            state.exportable = False
         committed = deepcopy(state)
     finally:
         state.preview = None
@@ -266,7 +270,10 @@ def optimize(req, replan):
                 resource_sequences=sequences(plan), dropped_optional_projects=dropped,
                 accepted_opportunistic=[k for k, ids in b.orders.items()
                                         if k not in dropped and b.p[ids[0]].get("_opp")],
-                locked_activity_count=sum(x[S] <= now for x in plan.values()),
+                locked_activity_count=sum(
+                    x.get("realized_start_min", x[S]) is not None and x[S] <= now
+                    for x in plan.values()
+                ),
                 churn_score=churn(old, plan, now, profile),
                 robustness_after=metrics["robustness"],
                 self_reported_metrics=dict(metrics, robustness_est=metrics["robustness"]),
@@ -453,7 +460,10 @@ def inject_events(req):
     return dict(
         status="applied",
         current_time_min=now,
-        locked_activity_count=sum(x[S] <= now for x in plan.values()),
+        locked_activity_count=sum(
+                    x.get("realized_start_min", x[S]) is not None and x[S] <= now
+                    for x in plan.values()
+                ),
         affected_active_ids=affected,
         events_accepted=accepted,
         events_rejected=rejected,
@@ -537,7 +547,6 @@ def step(req: dict):
                         ],
                     )
                 )
-        state.exportable = False
         state.log("STEP", f"Advanced {elapsed} minutes", actuals=actual)
         return dict(
             current_time_min=now,

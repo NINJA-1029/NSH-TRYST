@@ -45,6 +45,8 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(plan["self_reported_metrics"], snap["metrics"])
         self.assertEqual(plan["resource_sequences"],
                          sequences({x["activity_id"]: x for x in snap["assignments"]}))
+        client.post("/api/simulate/step", json={"delta_min": 1}).raise_for_status()
+        self.assertEqual(client.get(export, params=params).status_code, 400)
         for _ in range(3):
             client.post("/api/scenario/load", json=small())
             self.assertEqual(client.get(export, params=params).status_code, 400)
