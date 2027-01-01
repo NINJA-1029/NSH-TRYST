@@ -161,6 +161,45 @@ class API(unittest.TestCase):
         self.assertGreaterEqual(b["start"], t + 40)
         self.assertEqual(b["end"] - b["start"], 40)
 
+    def test_two_pauses(self):
+        d = small()
+        task = d["projects"][0]["activities"][0]
+        task["modes"][0]["consumables"] = {"REAGENT_KITS": 1}
+        task["checkpoints"] = [20, 30, 40, 60, 80]
+        task["modes"][0]["duration_dist"]["params"] = dict(a=100, m=100, b=100)
+        self.post("scenario/load", d)
+        x = self.post("schedule/optimize", dict(iterations=1))["assignments"][0]
+        t = x[S] + 20
+        self.event("RESOURCE_OUTAGE", t, dict(
+            resource_id="GLOVEBOX_1", start=t, end=t + 60))
+        y = self.post("schedule/reoptimize", dict(iterations=1))["assignments"][0]
+        last = y["segments"][-1]
+        self.assertEqual(last["idle_before_min"], 60)
+        t = last["start"] + 25
+        self.post("events/inject", dict(current_time_min=t, events=[dict(
+            event_type="CREW_UNAVAILABLE", event_id="second", time_min=t,
+            payload=dict(crew_id=last["crew_ids"][0], start=t, end=5760, reason="sick"))]))
+        resume = main.state.source["_resume"][x["activity_id"]]
+        self.assertEqual(resume["productive_min"], 35)
+        self.assertEqual(resume["lost_min"], 5)
+        z = self.post("schedule/reoptimize", dict(iterations=1))["assignments"][0]
+        a, b, c = z["segments"]
+        self.assertEqual(a["crew_ids"], x["crew_ids"])
+        self.assertEqual(b["crew_ids"], last["crew_ids"])
+        self.assertNotEqual(b["crew_ids"], c["crew_ids"])
+        self.assertEqual(c["end"] - c["start"], 80)
+        from planner import Search
+        model = Model(main.state.source)
+        key = x["activity_id"]
+        search = Search(model, {}, t, main.state.profile, 1, 0, float("inf"))
+        search.book(z)
+        self.assertEqual(model.stock["REAGENT_KITS"][-1] - search.stock["REAGENT_KITS"][-1], 1)
+        for segment in (b, c):
+            self.assertGreaterEqual(segment["start"] - (a if segment is b else b)["end"],
+                                    model.gap("GLOVEBOX_1", key, key))
+        for crew in model.crew:
+            self.assertLessEqual(search.usage[crew, 0], model.crew[crew]["max_work_min_day"])
+
     def test_failure(self):
         x = self.mini()
         t = x[S] + 12

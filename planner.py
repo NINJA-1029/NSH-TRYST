@@ -256,7 +256,15 @@ class Search:
             if self.insert(ids, depth + 1, level):
                 if resume:
                     x.pop("_suffix")
-                    x["segments"] = resume["segments"] + spans(x)
+                    suffix = spans(x)[0]
+                    prefix = resume["segments"]
+                    suffix.update(
+                        saved_min=resume["saved_min"],
+                        overhead_min=resume["overhead_min"],
+                        lost_before_min=resume["lost_min"],
+                        idle_before_min=s - prefix[-1]["end"] if prefix else 0,
+                    )
+                    x["segments"] = prefix + [suffix]
                     x[S] = x["earliest_dispatch_min"] = x["segments"][0]["start"]
                     x["crew_ids"] = x["segments"][0]["crew_ids"]
                 return True
