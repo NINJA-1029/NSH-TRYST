@@ -1,0 +1,5 @@
+crew_id,name,skills,shift_start_min,shift_end_min,max_work_min_day,total_allowable_min,eta_up,eta_down,fatigue_max,sleep_start_min,sleep_dur_min
+C01,Cmdr_A,ENG|ROBOTICS|MED,420,1140,375,1500,0.001,0.0046,0.9,1350,510
+C02,Sci_B,BIO|MED|ROBOTICS,480,1200,375,1500,0.0012,0.0043,0.9,1380,510
+C03,Eng_C,ENG|ROBOTICS|BIO,360,1080,375,1500,0.001,0.0048,0.9,1320,510
+C04,Med_D,MED|BIO|ENG,450,1170,375,1500,0.0011,0.0045,0.9,1365,510
