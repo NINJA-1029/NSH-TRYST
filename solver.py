@@ -8,8 +8,7 @@ class NoPlan(Exception):
     pass
 
 
-class Budget(Exception):
-    pass
+from limits import Budget, expires, checkpoint
 
 
 def score(report, ch, profile):
@@ -82,7 +81,7 @@ def solve(b, req, old=None, now=-1, progress=None, variant="full"):
     budget = float(req.get("time_budget_sec", 5 if old else 30))
     if budget <= 0:
         raise Budget()
-    deadline = begin + budget * 0.95
+    deadline = min(expires.get(), begin + budget * 0.95)
     seed = int(req.get("seed", 42027))
     fatigue = req.get("fatigue_bonus_enabled", False)
     profile = (
@@ -108,6 +107,7 @@ def solve(b, req, old=None, now=-1, progress=None, variant="full"):
 
     def consider(plan):
         nonlocal high, best, iters
+        checkpoint()
         key = tuple(
             (i, x[S], tuple(x["crew_ids"]), x["mode_id"]) for i, x in plan.items()
         )

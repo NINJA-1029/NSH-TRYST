@@ -1,6 +1,7 @@
 """Seeded sample-average evaluation on a fixed resource order."""
 
 import math
+from limits import checkpoint
 from collections import defaultdict
 from zlib import crc32
 import numpy as np
@@ -112,6 +113,7 @@ def evaluate(
         pending.remove(i)
         order.append(i)
     for i in order:
+        checkpoint()
         x = plan[i]
         a = b.a[i]
         m = b.mode(x)
@@ -260,6 +262,7 @@ def evaluate(
         if sum(q for _, _, q, _ in rows) <= b.capacity[r].min():
             continue
         for offset in range(0, n, 128):
+            checkpoint()
             sl = slice(offset, min(n, offset + 128))
             idx = np.arange(sl.stop - offset)
             diff = np.zeros((len(idx), H + 1))
