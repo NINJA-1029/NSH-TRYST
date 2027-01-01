@@ -1,4 +1,4 @@
-from collections import defaultdict
+from collections import Counter, defaultdict
 from copy import deepcopy
 import csv, json, itertools, math
 from pathlib import Path
@@ -106,6 +106,36 @@ def overrides(d, o):
             elif key in edges:
                 e["min_lag_dist"] = edges[key]
     require(not (set(acts) | set(edges)) - seen, "Unknown override key")
+
+
+def qualified_teams(crew, skills, free):
+    """Test each distinct team once using bipartite matching."""
+    counts = Counter(skills)
+    pools = {skill: {c for c in crew if free[c] and skill in crew[c]["skills"]}
+             for skill in counts}
+    if any(len(pools[k]) < count for k, count in counts.items()):
+        return []
+    eligible = sorted(set().union(*pools.values()))
+    roles = sorted(skills, key=lambda k: len(pools[k]))
+
+    def feasible(team):
+        if len(counts) <= 1:
+            return True
+        assigned = {}
+
+        def match(index, seen):
+            for member in team:
+                if member in seen or member not in pools[roles[index]]:
+                    continue
+                seen.add(member)
+                if member not in assigned or match(assigned[member], seen):
+                    assigned[member] = index
+                    return True
+            return False
+
+        return all(match(i, set()) for i in range(len(roles)))
+
+    return [team for team in itertools.combinations(eligible, len(skills)) if feasible(team)]
 
 
 class Model:
@@ -268,17 +298,7 @@ class Model:
                     self.static[k] = free
                     skills = tuple(m["skills"])
                     if skills not in self.teams:
-                        pools = [
-                            [c for c, v in self.crew.items() if skill in v["skills"]]
-                            for skill in skills
-                        ]
-                        self.teams[skills] = sorted(
-                            {
-                                tuple(sorted(t))
-                                for t in itertools.product(*pools)
-                                if len(set(t)) == len(t)
-                            }
-                        )
+                        self.teams[skills] = qualified_teams(self.crew, skills, self.free)
             for e in p["temporal_constraints"]:
                 i, j = e["src"], e["tgt"]
                 require(
