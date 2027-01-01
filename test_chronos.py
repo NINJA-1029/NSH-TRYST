@@ -204,6 +204,32 @@ class API(unittest.TestCase):
         )
         self.assertIn(x["activity_id"], r["completed_ids"])
 
+    def test_rejected_step_is_atomic(self):
+        from copy import deepcopy
+        d = small()
+        d["events"] = [dict(
+            event_id="D", time_min=410, event_type="CREW_UNAVAILABLE",
+            payload=dict(crew_id="C03", start=410, end=500, reason="sick"))]
+        self.post("scenario/load", d)
+        x = self.post("schedule/optimize", dict(iterations=1))["assignments"][0]
+        key = x["activity_id"]
+        before = deepcopy(main.state.plan)
+        audit = list(main.logs)
+        for failures in ([key, "MISSING"], [dict(activity_id=key, rework_task={})]):
+            res = self.client.post("/api/simulate/step", json=dict(
+                delta_min=420, task_failures=failures))
+            self.assertEqual(res.status_code, 400)
+            self.assertEqual(main.state.now, -1)
+            self.assertEqual(main.state.plan, before)
+            self.assertFalse(main.state.pending)
+            self.assertFalse(main.state.seen)
+            self.assertEqual(main.logs, audit)
+        self.post("simulate/step", dict(delta_min=420))
+        self.post("simulate/step", dict(delta_min=1))
+        self.assertEqual(main.state.now, 411)
+        self.assertEqual(main.state.seen, {"D"})
+        self.assertEqual(main.state.pending, ["CREW_UNAVAILABLE"])
+
     def test_queued_event(self):
         d = small()
         d["events"] = [
