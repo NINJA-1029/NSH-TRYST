@@ -1,0 +1,710 @@
+[
+  {
+    "mix": false,
+    "variant": "mean",
+    "mean_time": 2.2782553915000108,
+    "eval_sec": 0.8575797700000294,
+    "tasks": 44,
+    "robustness": 0.0004999999999999449,
+    "ci_95": [
+      8.8265460150566e-05,
+      0.0028269350227617457
+    ],
+    "cvar_95_loss": 2229.12,
+    "expected_utility": -2586.8225,
+    "net_utility": -1.0,
+    "wellness": 0.6872345571802694,
+    "max_fatigue": null,
+    "mc_samples": 2000,
+    "hard_violation_breakdown": {
+      "HC-03": 0.9875,
+      "HC-07": 0.9995,
+      "HC-01": 0.979,
+      "HC-02": 0.953,
+      "HC-11": 0.9455,
+      "HC-06": 0.066,
+      "HC-03_mandatory": 0.9925
+    },
+    "top_risk_activities": [
+      {
+        "activity_id": "MAT-02-IMAGE",
+        "failure_contrib": 0.9899949974987494,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "MAT-02-POLISH",
+        "failure_contrib": 0.9844922461230615,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "MAT-02-CLEAN",
+        "failure_contrib": 0.9819909954977488,
+        "reason": "Check perishable handoff"
+      },
+      {
+        "activity_id": "BIO-02-SPIN",
+        "failure_contrib": 0.9539769884942472,
+        "reason": "Check perishable handoff"
+      },
+      {
+        "activity_id": "MAT-03-TEAR",
+        "failure_contrib": 0.9464732366183092,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "MAT-03-RUN",
+        "failure_contrib": 0.943471735867934,
+        "reason": "Check QUIET_MICROG_A"
+      },
+      {
+        "activity_id": "MAT-03-SETUP",
+        "failure_contrib": 0.9194597298649325,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "BIO-02-READ",
+        "failure_contrib": 0.9184592296148074,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "SYS-01-TEST",
+        "failure_contrib": 0.9174587293646823,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "SYS-02-SWAP",
+        "failure_contrib": 0.7743871935967984,
+        "reason": "Check shift margin and daily workload"
+      }
+    ]
+  },
+  {
+    "mix": false,
+    "variant": "independent",
+    "mean_time": 3.8522918310000023,
+    "eval_sec": 0.4771538859999964,
+    "tasks": 33,
+    "robustness": 0.5369999999999999,
+    "ci_95": [
+      0.5150965244772094,
+      0.5587616088203524
+    ],
+    "cvar_95_loss": 8.3575,
+    "expected_utility": -102.32,
+    "net_utility": -0.058468571428571425,
+    "wellness": 0.6210664086325064,
+    "max_fatigue": null,
+    "mc_samples": 2000,
+    "hard_violation_breakdown": {
+      "HC-03": 0.0095,
+      "HC-07": 0.453,
+      "HC-11": 0.046,
+      "HC-01": 0.0055,
+      "HC-02": 0.0185,
+      "HC-06": 0.0135,
+      "HC-03_mandatory": 0.463
+    },
+    "top_risk_activities": [
+      {
+        "activity_id": "SYS-02-SWAP",
+        "failure_contrib": 0.8552915766738661,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "EVA-01-O2",
+        "failure_contrib": 0.13606911447084233,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "ROB-01-SURVEY",
+        "failure_contrib": 0.04967602591792657,
+        "reason": "Check SUNLIGHT_EXT"
+      },
+      {
+        "activity_id": "ROB-01-DOWN",
+        "failure_contrib": 0.029157667386609073,
+        "reason": "Check COMMS_KU"
+      },
+      {
+        "activity_id": "EVA-01-DRYRUN",
+        "failure_contrib": 0.02267818574514039,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "SYS-02-REPORT",
+        "failure_contrib": 0.02267818574514039,
+        "reason": "Check COMMS_KU"
+      },
+      {
+        "activity_id": "SYS-01-TEST",
+        "failure_contrib": 0.0183585313174946,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "MED-01-SPIN",
+        "failure_contrib": 0.01511879049676026,
+        "reason": "Check perishable handoff"
+      },
+      {
+        "activity_id": "SYS-02-CHECK",
+        "failure_contrib": 0.011879049676025918,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "SYS-01-INSPECT",
+        "failure_contrib": 0.01079913606911447,
+        "reason": "Check shift margin and daily workload"
+      }
+    ]
+  },
+  {
+    "mix": false,
+    "variant": "full",
+    "mean_time": 3.7330656684999894,
+    "eval_sec": 0.6870603889999529,
+    "tasks": 33,
+    "robustness": 0.91,
+    "ci_95": [
+      0.8966589128425922,
+      0.9217690507249873
+    ],
+    "cvar_95_loss": 56.77777777777778,
+    "expected_utility": 160.355,
+    "net_utility": 0.09163142857142857,
+    "wellness": 0.6114305438892267,
+    "max_fatigue": null,
+    "mc_samples": 2000,
+    "hard_violation_breakdown": {
+      "HC-03": 0.0005,
+      "HC-07": 0.0775,
+      "HC-02": 0.0035,
+      "HC-11": 0.06,
+      "HC-06": 0.0135,
+      "HC-03_mandatory": 0.09
+    },
+    "top_risk_activities": [
+      {
+        "activity_id": "ROB-01-SURVEY",
+        "failure_contrib": 0.25555555555555554,
+        "reason": "Check SUNLIGHT_EXT"
+      },
+      {
+        "activity_id": "SYS-02-SWAP",
+        "failure_contrib": 0.20555555555555555,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "OPS-01-SYNC2",
+        "failure_contrib": 0.2,
+        "reason": "Check COMMS_KU"
+      },
+      {
+        "activity_id": "ROB-01-DOWN",
+        "failure_contrib": 0.15,
+        "reason": "Check COMMS_KU"
+      },
+      {
+        "activity_id": "SYS-01-WATER",
+        "failure_contrib": 0.08888888888888889,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "MED-01-SPIN",
+        "failure_contrib": 0.07777777777777778,
+        "reason": "Check perishable handoff"
+      },
+      {
+        "activity_id": "MED-01-CONF",
+        "failure_contrib": 0.06666666666666667,
+        "reason": "Check COMMS_KU"
+      },
+      {
+        "activity_id": "EVA-01-SUIT",
+        "failure_contrib": 0.016666666666666666,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "SYS-01-FILTER",
+        "failure_contrib": 0.005555555555555556,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "SYS-01-TEST",
+        "failure_contrib": 0.005555555555555556,
+        "reason": "Check shift margin and daily workload"
+      }
+    ]
+  },
+  {
+    "mix": false,
+    "variant": "fatigue",
+    "mean_time": 4.521861721499931,
+    "eval_sec": 0.7777696949999608,
+    "tasks": 37,
+    "robustness": 0.903,
+    "ci_95": [
+      0.8892459087797641,
+      0.9152088944342226
+    ],
+    "cvar_95_loss": 5.907,
+    "expected_utility": 459.18,
+    "net_utility": 0.2623885714285714,
+    "wellness": 0.8043225443065383,
+    "max_fatigue": 0.4539594342590897,
+    "mc_samples": 2000,
+    "hard_violation_breakdown": {
+      "HC-03": 0.0275,
+      "HC-07": 0.075,
+      "HC-01": 0.012,
+      "HC-02": 0.008,
+      "HC-11": 0.039,
+      "HC-06": 0.0135,
+      "HC-03_mandatory": 0.0735
+    },
+    "top_risk_activities": [
+      {
+        "activity_id": "BIO-02-SPIN",
+        "failure_contrib": 0.28350515463917525,
+        "reason": "Check perishable handoff"
+      },
+      {
+        "activity_id": "ROB-01-SURVEY",
+        "failure_contrib": 0.23711340206185566,
+        "reason": "Check SUNLIGHT_EXT"
+      },
+      {
+        "activity_id": "SYS-02-SWAP",
+        "failure_contrib": 0.20103092783505155,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "BIO-02-READ",
+        "failure_contrib": 0.16494845360824742,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "ROB-01-DOWN",
+        "failure_contrib": 0.13917525773195877,
+        "reason": "Check COMMS_KU"
+      },
+      {
+        "activity_id": "MED-01-SPIN",
+        "failure_contrib": 0.0979381443298969,
+        "reason": "Check perishable handoff"
+      },
+      {
+        "activity_id": "SYS-01-WATER",
+        "failure_contrib": 0.0979381443298969,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "OPS-01-SYNC4",
+        "failure_contrib": 0.02577319587628866,
+        "reason": "Check COMMS_KU"
+      },
+      {
+        "activity_id": "EVA-01-SUIT",
+        "failure_contrib": 0.015463917525773196,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "SYS-01-TEST",
+        "failure_contrib": 0.010309278350515464,
+        "reason": "Check shift margin and daily workload"
+      }
+    ]
+  },
+  {
+    "mix": true,
+    "variant": "mean",
+    "mean_time": 2.6210670205000497,
+    "eval_sec": 0.6711131179999938,
+    "tasks": 52,
+    "robustness": 0.0014999999999999458,
+    "ci_95": [
+      0.0005102543486519028,
+      0.004401111899059385
+    ],
+    "cvar_95_loss": 2639.06,
+    "expected_utility": -1798.4125,
+    "net_utility": -1.0,
+    "wellness": 0.818334862391756,
+    "max_fatigue": null,
+    "mc_samples": 2000,
+    "hard_violation_breakdown": {
+      "HC-03": 0.951,
+      "HC-07": 0.995,
+      "HC-01": 0.897,
+      "HC-02": 0.9395,
+      "HC-11": 0.859,
+      "HC-06": 0.886,
+      "HC-03_mandatory": 0.978
+    },
+    "top_risk_activities": [
+      {
+        "activity_id": "MAT-02-IMAGE",
+        "failure_contrib": 0.9459188783174762,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "MAT-02-CLEAN",
+        "failure_contrib": 0.9323985978968453,
+        "reason": "Check perishable handoff"
+      },
+      {
+        "activity_id": "BIO-02-SPIN",
+        "failure_contrib": 0.9188783174762143,
+        "reason": "Check perishable handoff"
+      },
+      {
+        "activity_id": "MAT-02-POLISH",
+        "failure_contrib": 0.899349023535303,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "MAT-01-SCAN",
+        "failure_contrib": 0.8913370055082624,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "MED-02-DOWN",
+        "failure_contrib": 0.8748122183274912,
+        "reason": "Check COMMS_KU"
+      },
+      {
+        "activity_id": "MAT-01-UNLOAD",
+        "failure_contrib": 0.8602904356534802,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "SYS-02-REPORT",
+        "failure_contrib": 0.8517776664997496,
+        "reason": "Check COMMS_KU"
+      },
+      {
+        "activity_id": "MED-02-EXAM",
+        "failure_contrib": 0.829744616925388,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "OPS-01-SYNC3",
+        "failure_contrib": 0.827741612418628,
+        "reason": "Check COMMS_KU"
+      }
+    ]
+  },
+  {
+    "mix": true,
+    "variant": "independent",
+    "mean_time": 5.981758751500024,
+    "eval_sec": 0.6396767060000457,
+    "tasks": 33,
+    "robustness": 0.39149999999999996,
+    "ci_95": [
+      0.3703362062247483,
+      0.4130798082945629
+    ],
+    "cvar_95_loss": 70.72649572649573,
+    "expected_utility": -379.4175,
+    "net_utility": -0.21681,
+    "wellness": 0.4810232289505735,
+    "max_fatigue": null,
+    "mc_samples": 2000,
+    "hard_violation_breakdown": {
+      "HC-03": 0.0025,
+      "HC-07": 0.4445,
+      "HC-02": 0.3165,
+      "HC-11": 0.0475,
+      "HC-06": 0.0155,
+      "HC-03_mandatory": 0.6085
+    },
+    "top_risk_activities": [
+      {
+        "activity_id": "SYS-02-SWAP",
+        "failure_contrib": 0.8882497945768283,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "ROB-01-SURVEY",
+        "failure_contrib": 0.37880032867707475,
+        "reason": "Check SUNLIGHT_EXT"
+      },
+      {
+        "activity_id": "MED-01-SPIN",
+        "failure_contrib": 0.14133114215283485,
+        "reason": "Check perishable handoff"
+      },
+      {
+        "activity_id": "SYS-01-SCRUB",
+        "failure_contrib": 0.12161051766639278,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "SYS-01-TEST",
+        "failure_contrib": 0.04437140509449466,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "EVA-01-DRYRUN",
+        "failure_contrib": 0.03368940016433854,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "SYS-02-CHECK",
+        "failure_contrib": 0.029580936729663106,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "ROB-01-DOWN",
+        "failure_contrib": 0.025472473294987676,
+        "reason": "Check COMMS_KU"
+      },
+      {
+        "activity_id": "EVA-01-LEAK",
+        "failure_contrib": 0.020542317173377157,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "EVA-01-TOOLS",
+        "failure_contrib": 0.015612161051766639,
+        "reason": "Check shift margin and daily workload"
+      }
+    ]
+  },
+  {
+    "mix": true,
+    "variant": "full",
+    "mean_time": 4.100468722499954,
+    "eval_sec": 0.4225445340000533,
+    "tasks": 36,
+    "robustness": 0.812,
+    "ci_95": [
+      0.7942841118893514,
+      0.8285196067279287
+    ],
+    "cvar_95_loss": 636.8058252427185,
+    "expected_utility": 252.6625,
+    "net_utility": 0.1443785714285714,
+    "wellness": 0.6614043709673736,
+    "max_fatigue": null,
+    "mc_samples": 2000,
+    "hard_violation_breakdown": {
+      "HC-03": 0.0455,
+      "HC-07": 0.1085,
+      "HC-01": 0.0445,
+      "HC-02": 0.1285,
+      "HC-11": 0.048,
+      "HC-06": 0.003,
+      "HC-03_mandatory": 0.188
+    },
+    "top_risk_activities": [
+      {
+        "activity_id": "MED-01-SPIN",
+        "failure_contrib": 0.5930851063829787,
+        "reason": "Check perishable handoff"
+      },
+      {
+        "activity_id": "SYS-02-SWAP",
+        "failure_contrib": 0.4122340425531915,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "MAT-03-TEAR",
+        "failure_contrib": 0.24202127659574468,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "MAT-03-RUN",
+        "failure_contrib": 0.23670212765957446,
+        "reason": "Check QUIET_MICROG_A"
+      },
+      {
+        "activity_id": "ROB-01-SURVEY",
+        "failure_contrib": 0.18882978723404256,
+        "reason": "Check SUNLIGHT_EXT"
+      },
+      {
+        "activity_id": "EVA-01-SUIT",
+        "failure_contrib": 0.09042553191489362,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "SYS-01-INSPECT",
+        "failure_contrib": 0.07180851063829788,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "SYS-01-SCRUB",
+        "failure_contrib": 0.047872340425531915,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "EVA-01-DRYRUN",
+        "failure_contrib": 0.0398936170212766,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "BIO-01-SPIN",
+        "failure_contrib": 0.02925531914893617,
+        "reason": "Check perishable handoff"
+      }
+    ]
+  },
+  {
+    "mix": true,
+    "variant": "fatigue",
+    "mean_time": 3.222044202500001,
+    "eval_sec": 0.4716575689999445,
+    "tasks": 36,
+    "robustness": 0.808,
+    "ci_95": [
+      0.7901537283621244,
+      0.8246653271959598
+    ],
+    "cvar_95_loss": 636.4368932038835,
+    "expected_utility": 248.3275,
+    "net_utility": 0.14190142857142857,
+    "wellness": 0.6614043709673736,
+    "max_fatigue": 0.47490852935347816,
+    "mc_samples": 2000,
+    "hard_violation_breakdown": {
+      "HC-03": 0.0455,
+      "HC-07": 0.1125,
+      "HC-01": 0.0445,
+      "HC-02": 0.1285,
+      "HC-11": 0.048,
+      "HC-06": 0.003,
+      "HC-03_mandatory": 0.192
+    },
+    "top_risk_activities": [
+      {
+        "activity_id": "MED-01-SPIN",
+        "failure_contrib": 0.5807291666666666,
+        "reason": "Check perishable handoff"
+      },
+      {
+        "activity_id": "SYS-02-SWAP",
+        "failure_contrib": 0.4114583333333333,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "MAT-03-TEAR",
+        "failure_contrib": 0.23697916666666666,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "MAT-03-RUN",
+        "failure_contrib": 0.23177083333333334,
+        "reason": "Check QUIET_MICROG_A"
+      },
+      {
+        "activity_id": "ROB-01-SURVEY",
+        "failure_contrib": 0.18489583333333334,
+        "reason": "Check SUNLIGHT_EXT"
+      },
+      {
+        "activity_id": "EVA-01-SUIT",
+        "failure_contrib": 0.09635416666666667,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "SYS-01-INSPECT",
+        "failure_contrib": 0.08333333333333333,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "SYS-01-SCRUB",
+        "failure_contrib": 0.046875,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "EVA-01-DRYRUN",
+        "failure_contrib": 0.0390625,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "BIO-01-SPIN",
+        "failure_contrib": 0.028645833333333332,
+        "reason": "Check perishable handoff"
+      }
+    ]
+  },
+  {
+    "mix": true,
+    "variant": "mpert",
+    "mean_time": 3.4105038785000943,
+    "eval_sec": 0.4273414489998686,
+    "tasks": 33,
+    "robustness": 0.4545,
+    "ci_95": [
+      0.432785437725134,
+      0.47638901997651273
+    ],
+    "cvar_95_loss": 74.77272727272727,
+    "expected_utility": -135.0075,
+    "net_utility": -0.07714714285714286,
+    "wellness": 0.6114305438892267,
+    "max_fatigue": null,
+    "mc_samples": 2000,
+    "hard_violation_breakdown": {
+      "HC-03": 0.0015,
+      "HC-07": 0.0825,
+      "HC-02": 0.487,
+      "HC-11": 0.061,
+      "HC-06": 0.012,
+      "HC-03_mandatory": 0.5455
+    },
+    "top_risk_activities": [
+      {
+        "activity_id": "MED-01-SPIN",
+        "failure_contrib": 0.8909257561869844,
+        "reason": "Check perishable handoff"
+      },
+      {
+        "activity_id": "ROB-01-SURVEY",
+        "failure_contrib": 0.044912923923006415,
+        "reason": "Check SUNLIGHT_EXT"
+      },
+      {
+        "activity_id": "SYS-02-SWAP",
+        "failure_contrib": 0.04216315307057745,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "OPS-01-SYNC2",
+        "failure_contrib": 0.034830430797433545,
+        "reason": "Check COMMS_KU"
+      },
+      {
+        "activity_id": "ROB-01-DOWN",
+        "failure_contrib": 0.021998166819431713,
+        "reason": "Check COMMS_KU"
+      },
+      {
+        "activity_id": "SYS-01-WATER",
+        "failure_contrib": 0.01466544454628781,
+        "reason": "Check shift margin and daily workload"
+      },
+      {
+        "activity_id": "MED-01-CONF",
+        "failure_contrib": 0.011915673693858845,
+        "reason": "Check COMMS_KU"
+      },
+      {
+        "activity_id": "BIO-01-PREP",
+        "failure_contrib": 0.005499541704857928,
+        "reason": "Check perishable handoff"
+      },
+      {
+        "activity_id": "BIO-01-SEED",
+        "failure_contrib": 0.002749770852428964,
+        "reason": "Check perishable handoff"
+      },
+      {
+        "activity_id": "OPS-01-SYNC3",
+        "failure_contrib": 0.0018331805682859762,
+        "reason": "Check COMMS_KU"
+      }
+    ]
+  }
+]
