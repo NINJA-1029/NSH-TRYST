@@ -42,9 +42,9 @@ class Mission:
         self.result = {}
 
     def log(self, kind, message, **data):
-        logs.append(
+        self.__dict__.get("_audit", logs).append(
             dict(
-                id=len(logs) + 1,
+                id=len(logs) + len(getattr(self, "_audit", [])) + 1,
                 time_min=max(self.now, 0),
                 kind=kind,
                 message=message,
@@ -300,7 +300,7 @@ def assess(req: dict):
         return result
 
 
-def dispatch(plan, now, actual):
+def dispatch(state, plan, now, actual):
     metrics, clock = evaluate(
         state.b,
         plan,
@@ -323,7 +323,7 @@ def dispatch(plan, now, actual):
     return metrics
 
 
-def inject_events(req):
+def inject_events(state, req):
     state.active()
     now = req["current_time_min"]
     require(
@@ -332,7 +332,7 @@ def inject_events(req):
     d = deepcopy(state.source)
     plan = deepcopy(state.plan)
     if now > state.now and any("realized_start_min" in x for x in plan.values()):
-        dispatch(plan, now, {})
+        dispatch(state, plan, now, {})
     b = state.b
     accepted = []
     rejected = []
@@ -378,75 +378,85 @@ def inject_events(req):
 @app.post("/api/events/inject")
 def inject(req: dict):
     with writing():
-        return inject_events(req)
+        return inject_events(state, req)
 
 
 @app.post("/api/simulate/step")
 def step(req: dict):
+    global state
     with writing():
         state.planned()
-        delta = req["delta_min"]
-        now = max(0, state.now) + delta
-        require(
-            isinstance(delta, int) and delta >= 0 and now <= state.b.H, "Invalid step"
+        staged = deepcopy(state)
+        staged._audit = []
+        result = advance(req, staged)
+        entries = staged.__dict__.pop("_audit")
+        state = staged
+        logs.extend(entries)
+        return result
+
+
+def advance(req, state):
+    require(isinstance(req.get("task_failures", []), list), "Invalid failures")
+    delta = req["delta_min"]
+    now = max(0, state.now) + delta
+    require(
+        isinstance(delta, int) and delta >= 0 and now <= state.b.H, "Invalid step"
+    )
+    # Stop at the first queued decision epoch so dispatch never crosses
+    # an unprocessed disruption. A repeated event ID is idempotent.
+    stream = [
+        ev
+        for ev in state.source.get("events", [])
+        if ev["event_id"] not in state.seen and state.now < ev["time_min"] <= now
+    ]
+    if stream:
+        now = min(ev["time_min"] for ev in stream)
+    elapsed = now - max(0, state.now)
+    actual = req.get("realized_durations", {})
+    require(
+        all(
+            i in state.plan and isinstance(v, int) and v > 0
+            for i, v in actual.items()
+        ),
+        "Invalid durations",
+    )
+    metrics = dispatch(state, state.plan, now, actual)
+    state.now = now
+    if stream:
+        inject_events(state, dict(
+                current_time_min=now,
+                events=[ev for ev in stream if ev["time_min"] == now],
+            )
         )
-        # Stop at the first queued decision epoch so dispatch never crosses
-        # an unprocessed disruption. A repeated event ID is idempotent.
-        stream = [
-            ev
-            for ev in state.source.get("events", [])
-            if ev["event_id"] not in state.seen and state.now < ev["time_min"] <= now
-        ]
-        if stream:
-            now = min(ev["time_min"] for ev in stream)
-        elapsed = now - max(0, state.now)
-        actual = req.get("realized_durations", {})
-        require(
-            all(
-                i in state.plan and isinstance(v, int) and v > 0
-                for i, v in actual.items()
-            ),
-            "Invalid durations",
-        )
-        metrics = dispatch(state.plan, now, actual)
-        state.now = now
-        if stream:
-            inject_events(
-                dict(
+    for ev in req.get("task_failures", []):
+        if isinstance(ev, str):
+            require(ev in state.plan, "Unknown failed activity")
+            state.plan[ev]["failed"] = True
+            state.pending.append("TASK_FAILURE")
+        else:
+            inject_events(state, dict(
                     current_time_min=now,
-                    events=[ev for ev in stream if ev["time_min"] == now],
+                    events=[
+                        dict(
+                            event_id="failure-" + str(len(logs) + len(state._audit)),
+                            time_min=now,
+                            event_type="TASK_FAILURE",
+                            payload=ev,
+                        )
+                    ],
                 )
             )
-        for ev in req.get("task_failures", []):
-            if isinstance(ev, str):
-                require(ev in state.plan, "Unknown failed activity")
-                state.plan[ev]["failed"] = True
-                state.pending.append("TASK_FAILURE")
-            else:
-                inject_events(
-                    dict(
-                        current_time_min=now,
-                        events=[
-                            dict(
-                                event_id="failure-" + str(len(logs)),
-                                time_min=now,
-                                event_type="TASK_FAILURE",
-                                payload=ev,
-                            )
-                        ],
-                    )
-                )
-        state.log("STEP", f"Advanced {elapsed} minutes", actuals=actual)
-        return dict(
-            current_time_min=now,
-            requires_replan=bool(state.pending),
-            completed_ids=[
-                i for i, x in state.plan.items() if started(x, now) and x[E] <= now and not x.get("failed")
-            ],
-            active_ids=[i for i, x in state.plan.items() if started(x, now) and now < x[E]],
-            failed_ids=[i for i, x in state.plan.items() if x.get("failed")],
-            violations=list(metrics["hard_violation_breakdown"]) + state.faults,
-        )
+    state.log("STEP", f"Advanced {elapsed} minutes", actuals=actual)
+    return dict(
+        current_time_min=now,
+        requires_replan=bool(state.pending),
+        completed_ids=[
+            i for i, x in state.plan.items() if started(x, now) and x[E] <= now and not x.get("failed")
+        ],
+        active_ids=[i for i, x in state.plan.items() if started(x, now) and now < x[E]],
+        failed_ids=[i for i, x in state.plan.items() if x.get("failed")],
+        violations=list(metrics["hard_violation_breakdown"]) + state.faults,
+    )
 
 
 @app.get("/api/schedule/explain")
