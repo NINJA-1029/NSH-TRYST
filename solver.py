@@ -1,6 +1,6 @@
 import random, time
 from model import read, sequences
-from planner import S, E, Search, churn
+from planner import started, S, E, Search, churn
 from simulation import Samples, evaluate
 
 
@@ -45,7 +45,7 @@ def repair(b, xs, risks, old, now, profile, seed, deadline, fatigue):
             if i not in drop
             and b.p[i] != b.p[target]
             and y[S] // 1440 == pivot[S] // 1440
-            and y[S] > now
+            and not started(y, now)
             and y["crew_ids"]
         ]
         nearby.sort(key=lambda i: abs(xs[i][S] - pivot[S]))
@@ -59,7 +59,7 @@ def repair(b, xs, risks, old, now, profile, seed, deadline, fatigue):
                 i for i in b.orders[b.p[chosen]["project_id"]] if i in displaced
             ]
             drop.update(neighbor)
-    if any(xs[i][S] <= now for i in drop):
+    if any(started(xs[i], now) for i in drop):
         return
     search = Search(b, old, now, profile, seed, 7, deadline, fatigue)
     if b.d.get("_resume"):
@@ -169,7 +169,7 @@ def solve(b, req, old=None, now=-1, progress=None, variant="full"):
             reduced = {
                 i: x
                 for i, x in plan.items()
-                if b.p[i]["mandatory"] or x[S] <= now or b.p[i].get("_opp")
+                if b.p[i]["mandatory"] or started(x, now) or b.p[i].get("_opp")
             }
             if (
                 reduced
@@ -278,7 +278,7 @@ def solve(b, req, old=None, now=-1, progress=None, variant="full"):
         resource_sequences=sequences(plan),
         dropped_optional_projects=dropped,
         accepted_opportunistic=accepted,
-        locked_activity_count=sum(x[S] <= now for x in plan.values()),
+        locked_activity_count=sum(started(x, now) for x in plan.values()),
         churn_score=ch,
         robustness_after=report["robustness"],
         self_reported_metrics=dict(report, robustness_est=report["robustness"]),

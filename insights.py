@@ -1,7 +1,7 @@
 import math
 import numpy as np
 from model import spans, penalty
-from planner import S, E
+from planner import started, S, E
 from distributions import cdf
 
 
@@ -172,7 +172,7 @@ def snapshot(b, plan, now, report):
                 end=h,
                 p05=s + round(q[1]),
                 p95=s + round(q[5]),
-                locked=s <= now,
+                locked=started(x, now) and s <= now,
                 mode_id=x["mode_id"],
                 perishable=perish,
                 mandatory=p["mandatory"],

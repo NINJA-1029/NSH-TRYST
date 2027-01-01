@@ -1,14 +1,14 @@
 """Apply an event to a private scenario copy before committing it to mission state."""
 
 from model import require, spans
-from planner import S, E
+from planner import started, S, E
 
 
 def interrupt(d, b, plan, i, now, start, after, fault, faults):
     x = plan[i]
     a = b.a[i]
     pause = max(start, now)
-    if not (x[S] <= now and pause < x[E]):
+    if not (started(x, now) and pause < x[E]):
         return
     prefix = []
     for g in spans(x):
@@ -46,7 +46,7 @@ def apply(d, b, plan, event, now, faults):
     kind = event["event_type"]
     w = d["windows"]
     affected = []
-    active = [i for i, x in plan.items() if x[S] <= now < x[E]]
+    active = [i for i, x in plan.items() if started(x, now) and now < x[E]]
     if kind == "ACTIVITY_OVERRUN":
         i = p["activity_id"]
         require(i in b.a, "Unknown activity")
@@ -155,7 +155,7 @@ def apply(d, b, plan, event, now, faults):
     elif kind == "TASK_FAILURE":
         i = p["activity_id"]
         require(
-            i in active or (i in plan and plan[i][E] == now),
+            i in active or (i in plan and started(plan[i], now) and plan[i][E] == now),
             "Failure requires running work",
         )
         affected.append(i)

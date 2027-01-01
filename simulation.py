@@ -7,7 +7,7 @@ import numpy as np
 from scipy.special import ndtr
 from distributions import quantile
 from model import penalty, runs, mask, spans
-from planner import S, E
+from planner import started, S, E
 
 
 class Samples:
@@ -127,7 +127,7 @@ def evaluate(
             fail[i] |= cond
 
         fail[i] = np.zeros(n, bool)
-        locked = x[S] <= now
+        locked = started(x, now)
         t = np.full(
             n,
             x["earliest_dispatch_min"] if policy != "FIXED_BUFFER" else x[S],
@@ -166,6 +166,7 @@ def evaluate(
                         t = np.maximum(t, end[j] + gap)
             tagged.append(i)
         if not locked:
+            t = np.maximum(t, now + 1)
             gate = next_open(f, dur, H)
             t = gate[t.clip(0, H)]
             # Existing daily workload may force a slip to another shift.
@@ -183,7 +184,7 @@ def evaluate(
                 t[full] = gate[np.minimum(H, (t[full] // 1440 + 1) * 1440)]
         if locked or actual is not None:
             length = np.full(
-                n, dur if x[E] <= now else (actual or {}).get(i, dur), dtype=float
+                n, dur if locked and x[E] <= now else (actual or {}).get(i, dur), dtype=float
             )
         else:
             length = samples.draw(k, a, m["duration_dist"], m["failure_prob"])
