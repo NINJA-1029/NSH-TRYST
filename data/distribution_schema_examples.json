@@ -1,0 +1,64 @@
+{
+  "schema": "generalized_icdf_v1",
+  "description": "Reference JSON payloads for all 8 supported activity/lag duration distribution families. Hidden Tiers T2-T4 mix multiple families inside the same scenario; T1-STARTER-4C4D60A uses mpert as a worked example.",
+  "examples": {
+    "mpert": {
+      "type": "mpert",
+      "params": { "a": 65, "m": 90, "b": 140, "lambda": 4.0 },
+      "notes": "Bounded smooth Beta-reparameterized distribution (Saint-Guillain et al., 2023 default)."
+    },
+    "triangular": {
+      "type": "triangular",
+      "params": { "a": 30, "m": 45, "b": 85 },
+      "notes": "Bounded piecewise-linear expert three-point estimate."
+    },
+    "lognormal": {
+      "type": "lognormal",
+      "params": { "mu": 3.5, "sigma": 0.45, "shift": 20.0 },
+      "bounds": [20.0, 240.0],
+      "notes": "Heavy right-tailed troubleshooting / repair duration with optional support clamp."
+    },
+    "weibull": {
+      "type": "weibull",
+      "params": { "k": 2.2, "scale": 55.0, "shift": 15.0 },
+      "bounds": [15.0, 210.0],
+      "notes": "Aging / wear-out / early-failure hardware tasks (k < 1 infant mortality, k > 1 wear-out)."
+    },
+    "gamma": {
+      "type": "gamma",
+      "params": { "shape": 4.0, "scale": 12.0, "shift": 10.0 },
+      "bounds": [10.0, 220.0],
+      "notes": "Sum of sequential sub-steps or stochastic biological incubation lags."
+    },
+    "trunc_normal": {
+      "type": "trunc_normal",
+      "params": { "mean": 60.0, "std": 10.0, "low": 35.0, "high": 95.0 },
+      "notes": "Symmetric well-characterized nominal procedures clipped to physical bounds."
+    },
+    "empirical": {
+      "type": "empirical",
+      "params": {
+        "values": [28, 32, 35, 36, 40, 44, 58, 75],
+        "weights": [0.10, 0.15, 0.25, 0.15, 0.15, 0.10, 0.06, 0.04],
+        "bandwidth": 3.0
+      },
+      "notes": "Data-driven discrete empirical CDF or Gaussian KDE (when bandwidth > 0) from historical logs."
+    },
+    "mixture": {
+      "type": "mixture",
+      "params": {
+        "components": [
+          {
+            "weight": 0.85,
+            "dist": { "type": "trunc_normal", "params": { "mean": 45.0, "std": 6.0, "low": 30.0, "high": 65.0 } }
+          },
+          {
+            "weight": 0.15,
+            "dist": { "type": "lognormal", "params": { "mu": 4.1, "sigma": 0.35, "shift": 30.0 }, "bounds": [30.0, 210.0] }
+          }
+        ]
+      },
+      "notes": "Multimodal mixture: e.g., 85% smooth nominal run + 15% fault/troubleshooting tail."
+    }
+  }
+}
