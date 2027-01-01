@@ -1,0 +1,3398 @@
+{
+  "scenario_id": "T1-STARTER-4C4D60A",
+  "horizon_min": 5760,
+  "distribution_schema": "generalized_icdf_v1",
+  "supported_distributions": [
+    "mpert",
+    "triangular",
+    "lognormal",
+    "weibull",
+    "gamma",
+    "trunc_normal",
+    "empirical",
+    "mixture"
+  ],
+  "projects": [
+    {
+      "project_id": "P-BIO-01",
+      "name": "Microgravity Cellular Assay",
+      "mandatory": true,
+      "priority_weight": 175,
+      "omission_penalty": 500,
+      "release_min": 360,
+      "due_min": 5520,
+      "activities": [
+        {
+          "activity_id": "BIO-01-EXT",
+          "zone": "LAB_BIO",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "STERILE_BIO"
+          ],
+          "latent_factor": "LAB_CONTAM",
+          "rho": 0.4,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "BIO"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 30,
+                  "m": 45,
+                  "b": 75,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [
+                "GLOVEBOX_1"
+              ],
+              "cumulative": {
+                "POWER_BUS_A": 1.5
+              },
+              "consumables": {
+                "REAGENT_KITS": 2
+              },
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "BIO-01-PREP",
+          "zone": "LAB_BIO",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "STERILE_BIO"
+          ],
+          "latent_factor": "LAB_CONTAM",
+          "rho": 0.4,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "BIO"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 75,
+                  "m": 100,
+                  "b": 155,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [
+                "GLOVEBOX_1"
+              ],
+              "cumulative": {
+                "POWER_BUS_A": 1.6
+              },
+              "consumables": {
+                "REAGENT_KITS": 3
+              },
+              "failure_prob": 0.0
+            },
+            {
+              "mode_id": "EXP_2CREW",
+              "crew_count": 2,
+              "skills": [
+                "BIO",
+                "MED"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 50,
+                  "m": 70,
+                  "b": 110,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [
+                "GLOVEBOX_1"
+              ],
+              "cumulative": {
+                "POWER_BUS_A": 2.0
+              },
+              "consumables": {
+                "REAGENT_KITS": 3
+              },
+              "failure_prob": 0.02
+            }
+          ]
+        },
+        {
+          "activity_id": "BIO-01-SEED",
+          "zone": "LAB_BIO",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "STERILE_BIO"
+          ],
+          "latent_factor": "LAB_CONTAM",
+          "rho": 0.4,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "BIO"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 65,
+                  "m": 90,
+                  "b": 140,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [
+                "GLOVEBOX_1"
+              ],
+              "cumulative": {
+                "POWER_BUS_A": 1.7
+              },
+              "consumables": {
+                "REAGENT_KITS": 2
+              },
+              "failure_prob": 0.0
+            },
+            {
+              "mode_id": "EXP_2CREW",
+              "crew_count": 2,
+              "skills": [
+                "BIO",
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 45,
+                  "m": 65,
+                  "b": 105,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [
+                "GLOVEBOX_1"
+              ],
+              "cumulative": {
+                "POWER_BUS_A": 2.12
+              },
+              "consumables": {
+                "REAGENT_KITS": 2
+              },
+              "failure_prob": 0.02
+            }
+          ]
+        },
+        {
+          "activity_id": "BIO-01-IMG",
+          "zone": "LAB_BIO",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "STERILE_BIO"
+          ],
+          "latent_factor": "LAB_CONTAM",
+          "rho": 0.3,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "BIO"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 60,
+                  "m": 80,
+                  "b": 125,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 2.4
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "BIO-01-SPIN",
+          "zone": "LAB_BIO",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "HIGH_VIBRATION"
+          ],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "BIO"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 30,
+                  "m": 40,
+                  "b": 60,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [
+                "CENTRIFUGE_1"
+              ],
+              "cumulative": {
+                "POWER_BUS_A": 3.0
+              },
+              "consumables": {
+                "REAGENT_KITS": 1
+              },
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "BIO-01-STOW",
+          "zone": "LAB_BIO",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "BIO"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 25,
+                  "m": 35,
+                  "b": 60,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.8
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        }
+      ],
+      "temporal_constraints": [
+        {
+          "src": "BIO-01-EXT",
+          "tgt": "BIO-01-PREP",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": true,
+          "perishable": true,
+          "max_lag": 40
+        },
+        {
+          "src": "BIO-01-PREP",
+          "tgt": "BIO-01-SEED",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": true,
+          "perishable": true,
+          "max_lag": 180
+        },
+        {
+          "src": "BIO-01-SEED",
+          "tgt": "BIO-01-IMG",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 720,
+              "m": 1080,
+              "b": 2160,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "BIO-01-IMG",
+          "tgt": "BIO-01-SPIN",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": true,
+          "perishable": true,
+          "max_lag": 60
+        },
+        {
+          "src": "BIO-01-SPIN",
+          "tgt": "BIO-01-STOW",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": true,
+          "perishable": true,
+          "max_lag": 90
+        }
+      ]
+    },
+    {
+      "project_id": "P-BIO-02",
+      "name": "Antibiotic Resistance Culture",
+      "mandatory": false,
+      "priority_weight": 120,
+      "omission_penalty": 180,
+      "release_min": 360,
+      "due_min": 5400,
+      "activities": [
+        {
+          "activity_id": "BIO-02-THAW",
+          "zone": "LAB_BIO",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "STERILE_BIO"
+          ],
+          "latent_factor": "LAB_CONTAM",
+          "rho": 0.3,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "BIO"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 60,
+                  "m": 80,
+                  "b": 125,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 1.2
+              },
+              "consumables": {
+                "REAGENT_KITS": 2
+              },
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "BIO-02-INOC",
+          "zone": "LAB_BIO",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "STERILE_BIO"
+          ],
+          "latent_factor": "LAB_CONTAM",
+          "rho": 0.4,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "BIO"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 125,
+                  "m": 170,
+                  "b": 265,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [
+                "GLOVEBOX_1"
+              ],
+              "cumulative": {
+                "POWER_BUS_A": 1.8
+              },
+              "consumables": {
+                "REAGENT_KITS": 6
+              },
+              "failure_prob": 0.0
+            },
+            {
+              "mode_id": "EXP_2CREW",
+              "crew_count": 2,
+              "skills": [
+                "BIO",
+                "MED"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 85,
+                  "m": 120,
+                  "b": 190,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [
+                "GLOVEBOX_1"
+              ],
+              "cumulative": {
+                "POWER_BUS_A": 2.2
+              },
+              "consumables": {
+                "REAGENT_KITS": 6
+              },
+              "failure_prob": 0.02
+            }
+          ]
+        },
+        {
+          "activity_id": "BIO-02-READ",
+          "zone": "LAB_BIO",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "STERILE_BIO"
+          ],
+          "latent_factor": "LAB_CONTAM",
+          "rho": 0.3,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "BIO"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 100,
+                  "m": 130,
+                  "b": 205,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 2.0
+              },
+              "consumables": {
+                "REAGENT_KITS": 4
+              },
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "BIO-02-SPIN",
+          "zone": "LAB_BIO",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "HIGH_VIBRATION"
+          ],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "BIO"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 65,
+                  "m": 90,
+                  "b": 140,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [
+                "CENTRIFUGE_1"
+              ],
+              "cumulative": {
+                "POWER_BUS_A": 3.0
+              },
+              "consumables": {
+                "REAGENT_KITS": 2
+              },
+              "failure_prob": 0.0
+            }
+          ]
+        }
+      ],
+      "temporal_constraints": [
+        {
+          "src": "BIO-02-THAW",
+          "tgt": "BIO-02-INOC",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": true,
+          "perishable": true,
+          "max_lag": 90
+        },
+        {
+          "src": "BIO-02-INOC",
+          "tgt": "BIO-02-READ",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 720,
+              "m": 960,
+              "b": 1440,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "BIO-02-READ",
+          "tgt": "BIO-02-SPIN",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": true,
+          "perishable": true,
+          "max_lag": 180
+        }
+      ]
+    },
+    {
+      "project_id": "P-MED-01",
+      "name": "Crew Health Monitoring",
+      "mandatory": true,
+      "priority_weight": 160,
+      "omission_penalty": 450,
+      "release_min": 360,
+      "due_min": 5640,
+      "activities": [
+        {
+          "activity_id": "MED-01-DRAW",
+          "zone": "LAB_BIO",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "STERILE_BIO"
+          ],
+          "latent_factor": "CREW_FATIGUE",
+          "rho": 0.2,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "MED"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 65,
+                  "m": 90,
+                  "b": 145,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.6
+              },
+              "consumables": {
+                "REAGENT_KITS": 4
+              },
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "MED-01-SPIN",
+          "zone": "LAB_BIO",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "HIGH_VIBRATION"
+          ],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "MED"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 45,
+                  "m": 60,
+                  "b": 90,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [
+                "CENTRIFUGE_1"
+              ],
+              "cumulative": {
+                "POWER_BUS_A": 3.0
+              },
+              "consumables": {
+                "REAGENT_KITS": 1
+              },
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "MED-01-ULTRA",
+          "zone": "NOD_CORE",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "MED_DIAGNOSTIC"
+          ],
+          "latent_factor": "CREW_FATIGUE",
+          "rho": 0.2,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 2,
+              "skills": [
+                "MED",
+                "MED"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 85,
+                  "m": 110,
+                  "b": 170,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 1.4
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "MED-01-CONF",
+          "zone": "NOD_CORE",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "AUDIO_COMMS"
+          ],
+          "latent_factor": "COMM_DEGRADATION",
+          "rho": 0.3,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "MED"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 45,
+                  "m": 60,
+                  "b": 90,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.4,
+                "DOWNLINK_KU": 600
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ],
+          "window_id": "COMMS_KU"
+        }
+      ],
+      "temporal_constraints": [
+        {
+          "src": "MED-01-DRAW",
+          "tgt": "MED-01-SPIN",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": true,
+          "perishable": true,
+          "max_lag": 30
+        },
+        {
+          "src": "MED-01-SPIN",
+          "tgt": "MED-01-CONF",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "MED-01-ULTRA",
+          "tgt": "MED-01-CONF",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        }
+      ]
+    },
+    {
+      "project_id": "P-MED-02",
+      "name": "Vision and Cognition Study",
+      "mandatory": false,
+      "priority_weight": 85,
+      "omission_penalty": 130,
+      "release_min": 360,
+      "due_min": 5400,
+      "activities": [
+        {
+          "activity_id": "MED-02-OCT",
+          "zone": "NOD_CORE",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "MED_DIAGNOSTIC"
+          ],
+          "latent_factor": "CREW_FATIGUE",
+          "rho": 0.3,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 2,
+              "skills": [
+                "MED",
+                "MED"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 85,
+                  "m": 110,
+                  "b": 170,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 1.1
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "MED-02-COG",
+          "zone": "NOD_CORE",
+          "preemptible": true,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [],
+          "latent_factor": "CREW_FATIGUE",
+          "rho": 0.4,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "MED"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 100,
+                  "m": 130,
+                  "b": 200,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.5
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ],
+          "resume_overhead_min": 10
+        },
+        {
+          "activity_id": "MED-02-EXAM",
+          "zone": "NOD_CORE",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "MED_DIAGNOSTIC"
+          ],
+          "latent_factor": "CREW_FATIGUE",
+          "rho": 0.3,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "MED"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 90,
+                  "m": 125,
+                  "b": 190,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.9
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "MED-02-DOWN",
+          "zone": "NOD_CORE",
+          "preemptible": false,
+          "same_shift": false,
+          "load_kappa": 1.0,
+          "tags": [],
+          "latent_factor": "COMM_DEGRADATION",
+          "rho": 0.3,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "MED"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 45,
+                  "m": 60,
+                  "b": 85,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.6,
+                "DOWNLINK_KU": 900
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            },
+            {
+              "mode_id": "AUTO",
+              "crew_count": 0,
+              "skills": [],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 70,
+                  "m": 95,
+                  "b": 145,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.9,
+                "DOWNLINK_KU": 900
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ],
+          "window_id": "COMMS_KU"
+        }
+      ],
+      "temporal_constraints": [
+        {
+          "src": "MED-02-OCT",
+          "tgt": "MED-02-EXAM",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "MED-02-COG",
+          "tgt": "MED-02-EXAM",
+          "type": "SS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "MED-02-EXAM",
+          "tgt": "MED-02-DOWN",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        }
+      ]
+    },
+    {
+      "project_id": "P-MAT-01",
+      "name": "Alloy Solidification Furnace",
+      "mandatory": false,
+      "priority_weight": 95,
+      "omission_penalty": 150,
+      "release_min": 360,
+      "due_min": 5640,
+      "activities": [
+        {
+          "activity_id": "MAT-01-LOAD",
+          "zone": "LAB_MAT",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "HIGH_CONTAM"
+          ],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 100,
+                  "m": 130,
+                  "b": 205,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 1.0
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "MAT-01-MELT",
+          "zone": "LAB_MAT",
+          "preemptible": false,
+          "same_shift": false,
+          "load_kappa": 1.0,
+          "tags": [],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 85,
+                  "m": 110,
+                  "b": 135,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 7.5
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            },
+            {
+              "mode_id": "AUTO",
+              "crew_count": 0,
+              "skills": [],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 110,
+                  "m": 150,
+                  "b": 240,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 8.5
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "MAT-01-UNLOAD",
+          "zone": "LAB_MAT",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "HIGH_CONTAM"
+          ],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 80,
+                  "m": 105,
+                  "b": 160,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.8
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "MAT-01-SCAN",
+          "zone": "LAB_MAT",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "EMI_HEAVY"
+          ],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 100,
+                  "m": 130,
+                  "b": 200,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 3.2
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        }
+      ],
+      "temporal_constraints": [
+        {
+          "src": "MAT-01-LOAD",
+          "tgt": "MAT-01-MELT",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "MAT-01-MELT",
+          "tgt": "MAT-01-UNLOAD",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 180,
+              "m": 240,
+              "b": 360,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "MAT-01-UNLOAD",
+          "tgt": "MAT-01-SCAN",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        }
+      ]
+    },
+    {
+      "project_id": "P-MAT-02",
+      "name": "Regolith Simulant Polishing",
+      "mandatory": false,
+      "priority_weight": 75,
+      "omission_penalty": 120,
+      "release_min": 360,
+      "due_min": 5640,
+      "activities": [
+        {
+          "activity_id": "MAT-02-MOUNT",
+          "zone": "LAB_BIO",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 75,
+                  "m": 100,
+                  "b": 150,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.6
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "MAT-02-POLISH",
+          "zone": "LAB_BIO",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "HIGH_CONTAM"
+          ],
+          "latent_factor": "LAB_CONTAM",
+          "rho": 0.4,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 105,
+                  "m": 145,
+                  "b": 230,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [
+                "GLOVEBOX_1"
+              ],
+              "cumulative": {
+                "POWER_BUS_A": 2.6
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            },
+            {
+              "mode_id": "EXP_2CREW",
+              "crew_count": 2,
+              "skills": [
+                "ENG",
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 75,
+                  "m": 100,
+                  "b": 160,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [
+                "GLOVEBOX_1"
+              ],
+              "cumulative": {
+                "POWER_BUS_A": 3.4
+              },
+              "consumables": {},
+              "failure_prob": 0.02
+            }
+          ]
+        },
+        {
+          "activity_id": "MAT-02-CLEAN",
+          "zone": "LAB_BIO",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "HIGH_CONTAM"
+          ],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 65,
+                  "m": 85,
+                  "b": 130,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.9
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "MAT-02-IMAGE",
+          "zone": "LAB_MAT",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "EMI_HEAVY"
+          ],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 85,
+                  "m": 120,
+                  "b": 185,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 2.8
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        }
+      ],
+      "temporal_constraints": [
+        {
+          "src": "MAT-02-MOUNT",
+          "tgt": "MAT-02-POLISH",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "MAT-02-POLISH",
+          "tgt": "MAT-02-CLEAN",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": true,
+          "perishable": true,
+          "max_lag": 60
+        },
+        {
+          "src": "MAT-02-POLISH",
+          "tgt": "MAT-02-IMAGE",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        }
+      ]
+    },
+    {
+      "project_id": "P-MAT-03",
+      "name": "Colloid Crystal Growth",
+      "mandatory": false,
+      "priority_weight": 90,
+      "omission_penalty": 140,
+      "release_min": 360,
+      "due_min": 5640,
+      "activities": [
+        {
+          "activity_id": "MAT-03-SETUP",
+          "zone": "LAB_MAT",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 100,
+                  "m": 130,
+                  "b": 205,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 1.0
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "MAT-03-RUN",
+          "zone": "LAB_MAT",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "QUIET_MICROG"
+          ],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 70,
+                  "m": 90,
+                  "b": 125,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 2.2
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ],
+          "window_id": "QUIET_MICROG_A"
+        },
+        {
+          "activity_id": "MAT-03-TEAR",
+          "zone": "LAB_MAT",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 90,
+                  "m": 120,
+                  "b": 175,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.7
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        }
+      ],
+      "temporal_constraints": [
+        {
+          "src": "MAT-03-SETUP",
+          "tgt": "MAT-03-RUN",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "MAT-03-RUN",
+          "tgt": "MAT-03-TEAR",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        }
+      ]
+    },
+    {
+      "project_id": "P-SYS-01",
+      "name": "ECLSS Preventive Maintenance",
+      "mandatory": true,
+      "priority_weight": 200,
+      "omission_penalty": 600,
+      "release_min": 360,
+      "due_min": 5520,
+      "activities": [
+        {
+          "activity_id": "SYS-01-INSPECT",
+          "zone": "NOD_CORE",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [],
+          "latent_factor": "CREW_FATIGUE",
+          "rho": 0.2,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 85,
+                  "m": 120,
+                  "b": 185,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.5
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "SYS-01-FILTER",
+          "zone": "NOD_CORE",
+          "preemptible": true,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "HIGH_NOISE"
+          ],
+          "latent_factor": "CREW_FATIGUE",
+          "rho": 0.2,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 120,
+                  "m": 160,
+                  "b": 250,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.8
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            },
+            {
+              "mode_id": "EXP_2CREW",
+              "crew_count": 2,
+              "skills": [
+                "ENG",
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 80,
+                  "m": 105,
+                  "b": 165,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 1.0
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ],
+          "resume_overhead_min": 10
+        },
+        {
+          "activity_id": "SYS-01-SCRUB",
+          "zone": "NOD_CORE",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "HIGH_NOISE"
+          ],
+          "latent_factor": "CREW_FATIGUE",
+          "rho": 0.3,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 2,
+              "skills": [
+                "ENG",
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 105,
+                  "m": 145,
+                  "b": 230,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 1.6
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "SYS-01-WATER",
+          "zone": "LAB_BIO",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "STERILE_BIO"
+          ],
+          "latent_factor": "LAB_CONTAM",
+          "rho": 0.2,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "BIO"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 75,
+                  "m": 100,
+                  "b": 150,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.7
+              },
+              "consumables": {
+                "REAGENT_KITS": 3
+              },
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "SYS-01-TEST",
+          "zone": "NOD_CORE",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 80,
+                  "m": 105,
+                  "b": 165,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 2.5
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        }
+      ],
+      "temporal_constraints": [
+        {
+          "src": "SYS-01-INSPECT",
+          "tgt": "SYS-01-FILTER",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "SYS-01-FILTER",
+          "tgt": "SYS-01-SCRUB",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "SYS-01-SCRUB",
+          "tgt": "SYS-01-TEST",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "SYS-01-WATER",
+          "tgt": "SYS-01-TEST",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        }
+      ]
+    },
+    {
+      "project_id": "P-SYS-02",
+      "name": "Power Converter Swap",
+      "mandatory": true,
+      "priority_weight": 150,
+      "omission_penalty": 420,
+      "release_min": 360,
+      "due_min": 5640,
+      "activities": [
+        {
+          "activity_id": "SYS-02-SAFE",
+          "zone": "LAB_MAT",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 60,
+                  "m": 80,
+                  "b": 120,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.4
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "SYS-02-SWAP",
+          "zone": "LAB_MAT",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "EMI_HEAVY"
+          ],
+          "latent_factor": "CREW_FATIGUE",
+          "rho": 0.3,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 2,
+              "skills": [
+                "ENG",
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 110,
+                  "m": 150,
+                  "b": 245,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 3.5
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "SYS-02-CHECK",
+          "zone": "LAB_MAT",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "EMI_HEAVY"
+          ],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 80,
+                  "m": 105,
+                  "b": 170,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 4.0
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "SYS-02-REPORT",
+          "zone": "NOD_CORE",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "AUDIO_COMMS"
+          ],
+          "latent_factor": "COMM_DEGRADATION",
+          "rho": 0.3,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 35,
+                  "m": 45,
+                  "b": 70,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.3,
+                "DOWNLINK_KU": 500
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ],
+          "window_id": "COMMS_KU"
+        }
+      ],
+      "temporal_constraints": [
+        {
+          "src": "SYS-02-SAFE",
+          "tgt": "SYS-02-SWAP",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": true,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "SYS-02-SWAP",
+          "tgt": "SYS-02-CHECK",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "SYS-02-CHECK",
+          "tgt": "SYS-02-REPORT",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        }
+      ]
+    },
+    {
+      "project_id": "P-EVA-01",
+      "name": "EVA Suit and Airlock Readiness",
+      "mandatory": true,
+      "priority_weight": 190,
+      "omission_penalty": 550,
+      "release_min": 360,
+      "due_min": 5640,
+      "activities": [
+        {
+          "activity_id": "EVA-01-SUIT",
+          "zone": "AIRLOCK_1",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.3,
+          "tags": [],
+          "latent_factor": "EVA_SUIT_ISSUES",
+          "rho": 0.5,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 2,
+              "skills": [
+                "ENG",
+                "MED"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 105,
+                  "m": 140,
+                  "b": 220,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [
+                "AIRLOCK_1"
+              ],
+              "cumulative": {
+                "POWER_BUS_A": 1.2
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "EVA-01-LEAK",
+          "zone": "AIRLOCK_1",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.2,
+          "tags": [],
+          "latent_factor": "EVA_SUIT_ISSUES",
+          "rho": 0.5,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 80,
+                  "m": 105,
+                  "b": 170,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [
+                "AIRLOCK_1"
+              ],
+              "cumulative": {
+                "POWER_BUS_A": 1.8
+              },
+              "consumables": {
+                "EVA_O2_KG": 3
+              },
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "EVA-01-O2",
+          "zone": "AIRLOCK_1",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [],
+          "latent_factor": "EVA_SUIT_ISSUES",
+          "rho": 0.4,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 60,
+                  "m": 80,
+                  "b": 125,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 1.0
+              },
+              "consumables": {
+                "EVA_O2_KG": 4
+              },
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "EVA-01-TOOLS",
+          "zone": "AIRLOCK_1",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 65,
+                  "m": 90,
+                  "b": 145,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.3
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "EVA-01-DRYRUN",
+          "zone": "AIRLOCK_1",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.4,
+          "tags": [],
+          "latent_factor": "EVA_SUIT_ISSUES",
+          "rho": 0.5,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 2,
+              "skills": [
+                "ENG",
+                "ROBOTICS"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 120,
+                  "m": 160,
+                  "b": 245,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [
+                "AIRLOCK_1"
+              ],
+              "cumulative": {
+                "POWER_BUS_A": 1.5
+              },
+              "consumables": {
+                "EVA_O2_KG": 2
+              },
+              "failure_prob": 0.0
+            }
+          ]
+        }
+      ],
+      "temporal_constraints": [
+        {
+          "src": "EVA-01-SUIT",
+          "tgt": "EVA-01-LEAK",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "EVA-01-LEAK",
+          "tgt": "EVA-01-O2",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "EVA-01-TOOLS",
+          "tgt": "EVA-01-DRYRUN",
+          "type": "FF",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "EVA-01-O2",
+          "tgt": "EVA-01-DRYRUN",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        }
+      ]
+    },
+    {
+      "project_id": "P-ROB-01",
+      "name": "External Robotic Inspection",
+      "mandatory": true,
+      "priority_weight": 140,
+      "omission_penalty": 380,
+      "release_min": 360,
+      "due_min": 5640,
+      "activities": [
+        {
+          "activity_id": "ROB-01-PLAN",
+          "zone": "NOD_CORE",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ROBOTICS"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 60,
+                  "m": 80,
+                  "b": 125,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.3
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "ROB-01-CHECKOUT",
+          "zone": "NODE_EXT",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "EMI_HEAVY"
+          ],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ROBOTICS"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 65,
+                  "m": 90,
+                  "b": 145,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [
+                "ROBOT_ARM_1"
+              ],
+              "cumulative": {
+                "POWER_BUS_A": 2.8
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "ROB-01-SURVEY",
+          "zone": "NODE_EXT",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.2,
+          "tags": [
+            "EMI_HEAVY"
+          ],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 2,
+              "skills": [
+                "ROBOTICS",
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 35,
+                  "m": 45,
+                  "b": 55,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [
+                "ROBOT_ARM_1"
+              ],
+              "cumulative": {
+                "POWER_BUS_A": 4.5
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ],
+          "window_id": "SUNLIGHT_EXT"
+        },
+        {
+          "activity_id": "ROB-01-STOW",
+          "zone": "NODE_EXT",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "EMI_HEAVY"
+          ],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ROBOTICS"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 40,
+                  "m": 55,
+                  "b": 85,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [
+                "ROBOT_ARM_1"
+              ],
+              "cumulative": {
+                "POWER_BUS_A": 2.4
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "ROB-01-DOWN",
+          "zone": "NOD_CORE",
+          "preemptible": false,
+          "same_shift": false,
+          "load_kappa": 1.0,
+          "tags": [],
+          "latent_factor": "COMM_DEGRADATION",
+          "rho": 0.3,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ROBOTICS"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 40,
+                  "m": 50,
+                  "b": 75,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.6,
+                "DOWNLINK_KU": 1200
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            },
+            {
+              "mode_id": "AUTO",
+              "crew_count": 0,
+              "skills": [],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 60,
+                  "m": 80,
+                  "b": 120,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.9,
+                "DOWNLINK_KU": 1200
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ],
+          "window_id": "COMMS_KU"
+        }
+      ],
+      "temporal_constraints": [
+        {
+          "src": "ROB-01-PLAN",
+          "tgt": "ROB-01-CHECKOUT",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "ROB-01-CHECKOUT",
+          "tgt": "ROB-01-SURVEY",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": true,
+          "perishable": false,
+          "max_lag": 240
+        },
+        {
+          "src": "ROB-01-SURVEY",
+          "tgt": "ROB-01-STOW",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": true,
+          "perishable": false,
+          "max_lag": 120
+        },
+        {
+          "src": "ROB-01-SURVEY",
+          "tgt": "ROB-01-DOWN",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        }
+      ]
+    },
+    {
+      "project_id": "P-ROB-02",
+      "name": "Payload Rack Transfer",
+      "mandatory": false,
+      "priority_weight": 100,
+      "omission_penalty": 160,
+      "release_min": 360,
+      "due_min": 5640,
+      "activities": [
+        {
+          "activity_id": "ROB-02-GRAPPLE",
+          "zone": "NODE_EXT",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "EMI_HEAVY"
+          ],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ROBOTICS"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 80,
+                  "m": 105,
+                  "b": 165,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [
+                "ROBOT_ARM_1"
+              ],
+              "cumulative": {
+                "POWER_BUS_A": 3.0
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "ROB-02-MOVE",
+          "zone": "NODE_EXT",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.2,
+          "tags": [
+            "EMI_HEAVY",
+            "HIGH_VIBRATION"
+          ],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 2,
+              "skills": [
+                "ROBOTICS",
+                "ROBOTICS"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 90,
+                  "m": 125,
+                  "b": 190,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [
+                "ROBOT_ARM_1"
+              ],
+              "cumulative": {
+                "POWER_BUS_A": 4.2
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            },
+            {
+              "mode_id": "SLOW_1CREW",
+              "crew_count": 1,
+              "skills": [
+                "ROBOTICS"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 145,
+                  "m": 200,
+                  "b": 305,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [
+                "ROBOT_ARM_1"
+              ],
+              "cumulative": {
+                "POWER_BUS_A": 3.6
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "ROB-02-INSTALL",
+          "zone": "LAB_MAT",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "HIGH_NOISE"
+          ],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 120,
+                  "m": 160,
+                  "b": 250,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 1.1
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "ROB-02-VERIFY",
+          "zone": "LAB_MAT",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 75,
+                  "m": 100,
+                  "b": 150,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 2.0
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        }
+      ],
+      "temporal_constraints": [
+        {
+          "src": "ROB-02-GRAPPLE",
+          "tgt": "ROB-02-MOVE",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": true,
+          "perishable": false,
+          "max_lag": 120
+        },
+        {
+          "src": "ROB-02-MOVE",
+          "tgt": "ROB-02-INSTALL",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "ROB-02-INSTALL",
+          "tgt": "ROB-02-VERIFY",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        }
+      ]
+    },
+    {
+      "project_id": "P-OPS-01",
+      "name": "Daily Ground Sync",
+      "mandatory": true,
+      "priority_weight": 130,
+      "omission_penalty": 350,
+      "release_min": 360,
+      "due_min": 5700,
+      "activities": [
+        {
+          "activity_id": "OPS-01-SYNC1",
+          "zone": "NOD_CORE",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "AUDIO_COMMS"
+          ],
+          "latent_factor": "COMM_DEGRADATION",
+          "rho": 0.4,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 35,
+                  "m": 45,
+                  "b": 65,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.4,
+                "DOWNLINK_KU": 700
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ],
+          "window_id": "COMMS_KU",
+          "earliest_start_min": 360,
+          "latest_end_min": 1200
+        },
+        {
+          "activity_id": "OPS-01-SYNC2",
+          "zone": "NOD_CORE",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "AUDIO_COMMS"
+          ],
+          "latent_factor": "COMM_DEGRADATION",
+          "rho": 0.4,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 35,
+                  "m": 45,
+                  "b": 65,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.4,
+                "DOWNLINK_KU": 700
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ],
+          "window_id": "COMMS_KU",
+          "earliest_start_min": 1800,
+          "latest_end_min": 2640
+        },
+        {
+          "activity_id": "OPS-01-SYNC3",
+          "zone": "NOD_CORE",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "AUDIO_COMMS"
+          ],
+          "latent_factor": "COMM_DEGRADATION",
+          "rho": 0.4,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 35,
+                  "m": 45,
+                  "b": 65,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.4,
+                "DOWNLINK_KU": 700
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ],
+          "window_id": "COMMS_KU",
+          "earliest_start_min": 3240,
+          "latest_end_min": 4080
+        },
+        {
+          "activity_id": "OPS-01-SYNC4",
+          "zone": "NOD_CORE",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "AUDIO_COMMS"
+          ],
+          "latent_factor": "COMM_DEGRADATION",
+          "rho": 0.4,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 35,
+                  "m": 45,
+                  "b": 65,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.4,
+                "DOWNLINK_KU": 700
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ],
+          "window_id": "COMMS_KU",
+          "earliest_start_min": 4680,
+          "latest_end_min": 5520
+        }
+      ],
+      "temporal_constraints": [
+        {
+          "src": "OPS-01-SYNC1",
+          "tgt": "OPS-01-SYNC2",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "OPS-01-SYNC2",
+          "tgt": "OPS-01-SYNC3",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "OPS-01-SYNC3",
+          "tgt": "OPS-01-SYNC4",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        }
+      ]
+    },
+    {
+      "project_id": "P-OPT-01",
+      "name": "Earth Observation and Outreach",
+      "mandatory": false,
+      "priority_weight": 40,
+      "omission_penalty": 50,
+      "release_min": 360,
+      "due_min": 5640,
+      "activities": [
+        {
+          "activity_id": "OPT-01-CAMERA",
+          "zone": "CUPOLA",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 60,
+                  "m": 80,
+                  "b": 125,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.5
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "OPT-01-PHOTO",
+          "zone": "CUPOLA",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ROBOTICS"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 90,
+                  "m": 125,
+                  "b": 190,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.5
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ]
+        },
+        {
+          "activity_id": "OPT-01-TALK",
+          "zone": "NOD_CORE",
+          "preemptible": false,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [
+            "AUDIO_COMMS"
+          ],
+          "latent_factor": "COMM_DEGRADATION",
+          "rho": 0.3,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 2,
+              "skills": [
+                "ENG",
+                "MED"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 45,
+                  "m": 60,
+                  "b": 85,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.4,
+                "DOWNLINK_KU": 1500
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ],
+          "window_id": "COMMS_KU"
+        },
+        {
+          "activity_id": "OPT-01-SORT",
+          "zone": "NOD_CORE",
+          "preemptible": true,
+          "same_shift": true,
+          "load_kappa": 1.0,
+          "tags": [],
+          "latent_factor": null,
+          "rho": 0.0,
+          "modes": [
+            {
+              "mode_id": "STD",
+              "crew_count": 1,
+              "skills": [
+                "ENG"
+              ],
+              "duration_dist": {
+                "type": "mpert",
+                "params": {
+                  "a": 85,
+                  "m": 115,
+                  "b": 170,
+                  "lambda": 4.0
+                }
+              },
+              "unary_resources": [],
+              "cumulative": {
+                "POWER_BUS_A": 0.4
+              },
+              "consumables": {},
+              "failure_prob": 0.0
+            }
+          ],
+          "resume_overhead_min": 10
+        }
+      ],
+      "temporal_constraints": [
+        {
+          "src": "OPT-01-CAMERA",
+          "tgt": "OPT-01-PHOTO",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        },
+        {
+          "src": "OPT-01-PHOTO",
+          "tgt": "OPT-01-SORT",
+          "type": "FS",
+          "min_lag_dist": {
+            "type": "mpert",
+            "params": {
+              "a": 0,
+              "m": 0,
+              "b": 0,
+              "lambda": 4.0
+            }
+          },
+          "same_day": false,
+          "perishable": false,
+          "max_lag": null
+        }
+      ]
+    }
+  ]
+}
