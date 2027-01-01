@@ -1,4 +1,7 @@
-import argparse, resource, threading
+import argparse, resource, threading, time
+from limits import RequestBudget, checkpoint
+from model import sequences
+from planner import churn, Search
 from copy import deepcopy
 from contextlib import contextmanager
 from pathlib import Path
@@ -176,7 +179,39 @@ def load(req: dict):
         )
 
 
+def verified(b, plan, old, now, profile):
+    # Replay each mutable assignment through the calendar with zero buffers.
+    replay = Search(b, old, now, profile, 0, 0, float("inf"))
+    if any(plan.get(i) != x for i, x in replay.plan.items()):
+        return False
+    replay.old = dict(plan)
+    for project in b.d["projects"]:
+        ids = b.orders[project["project_id"]]
+        if not project["mandatory"] and not any(i in plan for i in ids):
+            continue
+        for i in ids:
+            checkpoint()
+            if i not in plan:
+                return False
+            if i in replay.plan:
+                continue
+            x = plan[i]
+            if i in b.d.get("_resume", {}):
+                suffix = x["segments"][-1]
+                x = dict(x, planned_start_min=suffix["start"], crew_ids=suffix["crew_ids"],
+                         segments=[suffix], _suffix=True)
+                replay.old[i] = x
+            if not any(s == x[S] and s + duration == x[E] and list(team) == x["crew_ids"]
+                       and mode == x["mode_id"]
+                       for _, s, duration, team, mode in replay.choices(i, 0)):
+                return False
+            replay.book(x)
+            replay.plan[i] = plan[i]
+    return True
+
+
 def optimize(req, replan):
+    timer = RequestBudget(req.get("time_budget_sec", 5 if replan else 30))
     with writing():
         state.active()
         if replan:
@@ -194,14 +229,51 @@ def optimize(req, replan):
         override = req.get("distribution_override")
         if override is None:
             override = profile.get("distribution_override")
-        b = Model(state.source, override)
+        b = timer.run(Model, state.source, override)
         opts = dict(req, penalty_profile=profile)
         opts.setdefault(
             "fatigue_bonus_enabled",
             state.fatigue if replan else profile.get("fatigue_bonus_enabled", False),
         )
         opts.setdefault("policy_preference", state.policy)
-        result = solve(b, opts, old, now, state.progress)
+        saved = []
+        owner = state
+
+        def publish(plan, metrics, history):
+            if not verified(b, plan, old, now, profile):
+                return
+            dropped = [k for k, ids in b.orders.items() if not all(i in plan for i in ids)]
+            fallback = dict(
+                status="REOPTIMIZED" if old else "OPTIMAL_OR_ANYTIME",
+                policy_type=opts["policy_preference"], assignments=list(plan.values()),
+                resource_sequences=sequences(plan), dropped_optional_projects=dropped,
+                accepted_opportunistic=[k for k, ids in b.orders.items()
+                                        if k not in dropped and b.p[ids[0]].get("_opp")],
+                locked_activity_count=sum(x[S] <= now for x in plan.values()),
+                churn_score=churn(old, plan, now, profile),
+                robustness_after=metrics["robustness"],
+                self_reported_metrics=dict(metrics, robustness_est=metrics["robustness"]),
+                fatigue_bonus_enabled=opts["fatigue_bonus_enabled"],
+                metadata=dict(timed_out=True, incumbents=history.copy(),
+                              seed=opts.get("seed", 42027)))
+            JSONResponse(fallback)
+            checkpoint()
+            saved[:] = [fallback]
+            owner.progress(plan, metrics, history)
+
+        def search():
+            result = solve(b, opts, old, now, publish)
+            plan = {x["activity_id"]: x for x in result["assignments"]}
+            if not verified(b, plan, old, now, profile):
+                raise Budget()
+            return result
+
+        try:
+            result = timer.run(search)
+        except Budget:
+            if not saved:
+                raise
+            result = saved[-1]
         plan = {x["activity_id"]: x for x in result["assignments"]}
         if old:
 
@@ -234,6 +306,10 @@ def optimize(req, replan):
                 deferred_or_dropped=result["dropped_optional_projects"],
                 robustness_before=state.report.get("robustness_est"),
             )
+        result["solve_time_ms"] = round(1000 * (time.monotonic() - timer.start))
+        response = JSONResponse(result)
+        if time.monotonic() >= timer.end:
+            raise Budget()
         state.previous = old
         state.plan = plan
         state.b = b
@@ -260,7 +336,7 @@ def optimize(req, replan):
             robustness=result["robustness_after"],
             decisions=result.get("diff_summary", []),
         )
-        return result
+        return response
 
 
 @app.post("/api/schedule/optimize")
@@ -275,29 +351,33 @@ def reopt(req: dict):
 
 @app.post("/api/schedule/evaluate")
 def assess(req: dict):
+    timer = RequestBudget(req.get("time_budget_sec", 30))
     with writing():
         state.planned()
         n = req.get("num_samples", 2000)
         require(isinstance(n, int) and 1 <= n <= 20000, "Invalid sample count")
-        sm = Samples(
+        sm = timer.run(Samples,
             state.b,
             n,
             req.get("seed", 99101),
             req.get("include_correlated_shocks", True),
         )
-        result = evaluate(
+        result = timer.run(evaluate,
             state.b,
             state.plan,
             sm,
             state.profile,
             state.now,
             state.fatigue,
-            policy=state.policy,
+            None, state.policy,
         )
+        response = JSONResponse(result)
+        if time.monotonic() >= timer.end:
+            raise Budget()
         state.report = dict(result, robustness_est=result["robustness"])
         state.result["self_reported_metrics"] = state.report
         state.log("EVALUATE", f"{n} seeded rollouts", robustness=result["robustness"])
-        return result
+        return response
 
 
 def inject_events(req):
