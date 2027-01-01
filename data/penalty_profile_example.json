@@ -1,0 +1,31 @@
+{
+  "profile_id": "EXAMPLE_BALANCED",
+  "objective_weights": {
+    "robustness": 0.35,
+    "utility": 0.25,
+    "wellness_bonus": 0.05,
+    "cvar_penalty": 0.2,
+    "churn_penalty": 0.15
+  },
+  "point_penalties": {
+    "mandatory_omission_multiplier": 3.0,
+    "optional_omission_multiplier": 1.0,
+    "churn_decay_tau_min": 720,
+    "lambda_shift": 1.0,
+    "lambda_crew_reassign": 0.8,
+    "lambda_mode_flip": 0.4,
+    "lambda_drop": 1.5
+  },
+  "distribution_override": null,
+  "supported_distributions": [
+    "mpert",
+    "triangular",
+    "lognormal",
+    "weibull",
+    "gamma",
+    "trunc_normal",
+    "empirical",
+    "mixture"
+  ],
+  "fatigue_bonus_enabled": false
+}
