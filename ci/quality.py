@@ -1,6 +1,7 @@
 """Run from repository root with python -m ci.quality."""
 import json
 import os
+import resource
 from copy import deepcopy
 from pathlib import Path
 from statistics import mean, stdev
@@ -51,6 +52,8 @@ def reference(b):
 
 
 def main():
+    ceiling = 8 * 1024 ** 3
+    resource.setrlimit(resource.RLIMIT_AS, (ceiling, ceiling))
     rows = []
     output = Path("/tmp/quality.json")
     for size in (60, 120, 500):
@@ -71,7 +74,8 @@ def main():
                              profile=b.d["penalty_profile"], metrics=metrics,
                              solve_ms=result["solve_time_ms"],
                              cpu_limit=Path("/sys/fs/cgroup/cpu.max").read_text().strip(),
-                             memory_bytes=Path("/sys/fs/cgroup/memory.max").read_text().strip()))
+                             address_space_bytes=resource.getrlimit(resource.RLIMIT_AS)[0],
+                             cgroup_memory_bytes=Path("/sys/fs/cgroup/memory.max").read_text().strip()))
             output.write_text(json.dumps(rows, indent=2))
             print(size, seed, values[-1], flush=True)
         # One-sided 95% Student t upper bound across three solver seeds.
