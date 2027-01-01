@@ -1,4 +1,6 @@
 import random, time
+import numpy as np
+from scipy.stats import t as student_t
 from model import read, sequences
 from planner import S, E, Search, churn
 from simulation import Samples, evaluate
@@ -232,36 +234,56 @@ def solve(b, req, old=None, now=-1, progress=None, variant="full"):
         if time.monotonic() >= deadline:
             raise Budget()
         raise NoPlan("Search could not place required work in " + str(failed))
-    # Independent confirmation race protects against selection on lucky tail samples.
-    if (
-        variant != "mean"
-        and size < 180
-        and len(leaders) > 1
-        and time.monotonic() < deadline - 0.45
-    ):
-        confirm = Samples(b, 192, seed + 772, variant != "independent")
-        top = -1e30
-        for _, candidate, _, change in leaders:
-            if time.monotonic() >= deadline - 0.25:
+    race = dict(screen_seed=seed, screen_trials=samples.n,
+                batch_seeds=[], trials=[0] * len(leaders), eliminated=[],
+                stopping_reason="single candidate", reporting_seed=seed + 991,
+                reporting_trials=0, selection_bias_possible=True)
+    if variant != "mean" and len(leaders) > 1:
+        active = list(range(len(leaders)))
+        scores = [[] for _ in leaders]
+        race["stopping_reason"] = "batch limit"
+        # Independent batches keep the paired differences aligned even when
+        # a candidate drops out. Each score includes its own empirical CVaR.
+        for batch in range(6):
+            shared = Samples(b, samples.n, seed + 772 + batch, variant != "independent")
+            checks = {}
+            for i in active:
+                if time.monotonic() >= deadline - guard * 0.55:
+                    break
+                _, candidate, _, change = leaders[i]
+                checks[i] = evaluate(b, candidate, shared, profile, now, fatigue, policy=policy)
+                race["trials"][i] += shared.n
+            race["batch_seeds"].append(shared.seed)
+            if len(checks) != len(active):
+                race["stopping_reason"] = "reporting reserve"
                 break
-            check = evaluate(
-                b, candidate, confirm, profile, now, fatigue, policy=policy
-            )
-            value = score(check, change, profile)
-            if value > top:
-                best = (candidate, check, change)
-                top = value
+            for i in active:
+                scores[i].append(score(checks[i], leaders[i][3], profile))
+            winner = max(active, key=lambda i: np.mean(scores[i]))
+            best = leaders[winner][1], checks[winner], leaders[winner][3]
+            race["winner"] = winner
+            if batch >= 2:
+                for i in active.copy():
+                    if i == winner:
+                        continue
+                    diff = np.subtract(scores[winner], scores[i])
+                    # Bonferroni adjustment for four looks and all pairs.
+                    pairs = len(leaders) * (len(leaders) - 1) // 2
+                    margin = student_t.ppf(1 - .025 / (4 * pairs), batch) * (
+                        diff.std(ddof=1) / np.sqrt(len(diff)))
+                    if diff.mean() > margin:
+                        active.remove(i)
+                        race["eliminated"].append(i)
+                if len(active) == 1:
+                    race["stopping_reason"] = "separated"
+                    break
     plan, report, ch = best
-    if time.monotonic() < deadline - guard * 0.55 and reported > samples.n:
+    if reported > 0 and time.monotonic() < deadline - guard * 0.25:
         report = evaluate(
-            b,
-            plan,
-            Samples(b, reported, seed + 991),
-            profile,
-            now,
-            fatigue,
-            policy=policy,
+            b, plan, Samples(b, reported, race["reporting_seed"]),
+            profile, now, fatigue, policy=policy,
         )
+        race.update(reporting_trials=reported, selection_bias_possible=False)
     dropped = [
         k
         for k, ids in b.orders.items()
@@ -285,6 +307,7 @@ def solve(b, req, old=None, now=-1, progress=None, variant="full"):
         fatigue_bonus_enabled=fatigue,
         metadata=dict(
             solver_engine="CHRONOS • calendar search + paired scenario repair",
+            selection=race,
             iterations=iters,
             nodes=nodes,
             incumbents=history,
