@@ -63,16 +63,27 @@ function message(text, error = false) {
     ? esc(text) + (error ? "" : '<div class="progress"></div>')
     : "";
 }
+let generation = 0, polling = false, mission;
+async function committedSnapshot() {
+  const p = await api("visualization/snapshot?previews=false");
+  if (p.mission_revision !== mission) throw Error("Mission changed. Reload to continue.");
+  return p;
+}
 async function job(title, fn) {
   if (working) return;
+  const token = ++generation;
   working = true;
+  if ($("export")) $("export").disabled = true;
   document.querySelectorAll(".controls>*").forEach((e) => (e.disabled = true));
   $("signal").textContent = "Computing";
   message(title);
   const t = Date.now();
   let timer = setInterval(async () => {
+    if (polling) return;
+    polling = true;
     try {
-      let p = await api("visualization/snapshot");
+      const p = await api("visualization/snapshot");
+      if (token !== generation || mission !== p.mission_revision) return;
       if (!working || !p.busy) return;
       let n = p.incumbents.length;
       message(
@@ -88,22 +99,30 @@ async function job(title, fn) {
               " reservations"
             : ""),
       );
-      if (n && !result) {
+      if (p.preview && n && !result) {
         snap = p;
         render();
       }
-    } catch {}
+    } catch {} finally { polling = false; }
   }, 650);
   try {
     await fn();
     message("");
     $("signal").textContent = "System online";
   } catch (e) {
+    // A disruption may have committed even when its repair failed.
+    if (mission && result && token === generation) {
+      try {
+        snap = await committedSnapshot();
+        render();
+      } catch { /* Keep the original job error visible. */ }
+    }
     message(e.message, true);
     $("signal").textContent = "Action needed";
   } finally {
     clearInterval(timer);
     working = false;
+    if ($("export")) $("export").disabled = !snap?.plan_revision;
     document
       .querySelectorAll(".controls>*")
       .forEach((e) => (e.disabled = false));
@@ -112,7 +131,8 @@ async function job(title, fn) {
 async function plan(load = false, event = null) {
   comparison = "";
   if (load) {
-    await api("scenario/load", d);
+    mission = (await api("scenario/load", d)).mission_revision;
+    snap = null;
     result = null;
     before = null;
     selected = null;
@@ -141,7 +161,7 @@ async function plan(load = false, event = null) {
       ? { by_activity: overrides }
       : null,
   });
-  snap = await api("visualization/snapshot");
+  snap = await committedSnapshot();
   render();
 }
 function start(key) {
@@ -472,24 +492,22 @@ function timeline() {
     full = !full;
     timeline();
   };
-  $("export").onclick = () => {
+  $("export").disabled = working || !snap.plan_revision;
+  $("export").onclick = async () => {
+    const displayed = snap;
+    if (working || !displayed.plan_revision) return;
+    let plan;
+    try {
+      plan = await api("schedule/export?mission_revision=" + displayed.mission_revision +
+                       "&plan_revision=" + displayed.plan_revision);
+    } catch (e) {
+      message(e.message, true);
+      return;
+    }
+    if (working || displayed !== snap) return;
     const link = document.createElement("a");
-    link.href = URL.createObjectURL(
-      new Blob(
-        [
-          JSON.stringify(
-            {
-              ...result,
-              assignments: snap.assignments,
-              self_reported_metrics: snap.metrics,
-            },
-            null,
-            2,
-          ),
-        ],
-        { type: "application/json" },
-      ),
-    );
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(plan, null, 2)],
+                                            { type: "application/json" }));
     link.download = "chronos-plan.json";
     link.click();
     URL.revokeObjectURL(link.href);
@@ -508,7 +526,7 @@ function timeline() {
           time_budget_sec: 5,
         });
       }
-      snap = await api("visualization/snapshot");
+      snap = await committedSnapshot();
       day = Math.min(
         Math.ceil(snap.horizon_min / 1440) - 1,
         Math.floor(snap.current_time_min / 1440),
@@ -544,14 +562,14 @@ function timeline() {
             )
             .join("") +
           "</table></div>";
-        snap = await api("visualization/snapshot");
+        snap = await committedSnapshot();
         render();
       },
     );
   $("assess").onclick = () =>
     job("Sampling correlated durations", async () => {
       await api("schedule/evaluate", { num_samples: 2000, seed: 99101 });
-      snap = await api("visualization/snapshot");
+      snap = await committedSnapshot();
       render();
     });
   document
@@ -566,11 +584,12 @@ function timeline() {
 }
 async function inspect(id, scroll = false) {
   if (!id) return;
+  const displayed = snap;
   selected = id;
   const why = await api(
     "schedule/explain?activity_id=" + encodeURIComponent(id),
   );
-  if (!$("reason") || id !== selected) return;
+  if (displayed !== snap || !$("reason") || id !== selected) return;
   document
     .querySelectorAll(".bar")
     .forEach((e) => e.classList.toggle("focus", e.dataset.id === id));
@@ -1160,14 +1179,22 @@ function inject(type = "CREW_UNAVAILABLE") {
 }
 $("inject").onclick = () => inject();
 async function boot() {
+  const token = generation;
   let session = await api("session");
+  if (token !== generation) return;
+  mission = session.mission_revision;
   if (!session.plan?.assignments) return start("starter");
-  demo = await api("demo");
+  const initial = await api("demo");
+  if (token !== generation) return;
+  const current = await committedSnapshot();
+  if (token !== generation) return;
+  if (current.plan_revision && current.plan_revision !== session.plan.plan_revision) return boot();
+  demo = initial;
   d = session.scenario;
   result = session.plan;
   policy = session.policy;
   fatigue = session.fatigue;
-  snap = await api("visualization/snapshot");
+  snap = current;
   $("scenario").value = d.scenario_id.startsWith("SYNTHETIC")
     ? "synthetic"
     : d.scenario_id === demo.scenario.scenario_id

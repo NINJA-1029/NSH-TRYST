@@ -3,6 +3,9 @@ from limits import RequestBudget, checkpoint
 from model import sequences
 from planner import churn, Search
 from copy import deepcopy
+from itertools import count
+
+revisions = count(1)
 from contextlib import contextmanager
 from pathlib import Path
 import uvicorn
@@ -28,6 +31,10 @@ class Busy(Exception):
 
 class Mission:
     def __init__(self):
+        self.mission_revision = next(revisions)
+        self.solve_revision = 0
+        self.plan_revision = 0
+        self.exportable = False
         self.b = None
         self.source = None
         self.plan = {}
@@ -73,14 +80,24 @@ class Mission:
 
 
 state = Mission()
+committed = state
 
 
 @contextmanager
 def writing():
+    global committed
     if not mutex.acquire(False):
         raise Busy()
     try:
         yield
+        # Publish one detached object. Readers retain their original revision
+        # while a writer changes the live mission.
+        state.preview = None
+        if state.plan_revision == committed.plan_revision and (
+            state.now != committed.now or state.plan != committed.plan
+        ):
+            state.exportable = False
+        committed = deepcopy(state)
     finally:
         state.preview = None
         mutex.release()
@@ -133,8 +150,10 @@ def large():
 
 @app.get("/api/session")
 def session():
+    state = committed
     return (
         dict(
+            mission_revision=state.mission_revision,
             scenario=state.source,
             plan=state.result,
             fatigue=state.fatigue,
@@ -172,6 +191,7 @@ def load(req: dict):
         state.log("LOAD", "Loaded " + req["scenario_id"])
         return dict(
             status="loaded",
+            mission_revision=new.mission_revision,
             scenario_id=req["scenario_id"],
             crew_count=len(b.crew),
             project_count=len(b.orders),
@@ -221,6 +241,7 @@ def optimize(req, replan):
             == state.source["scenario_id"],
             "Unknown scenario",
         )
+        state.solve_revision = next(revisions)
         old = state.plan if replan else {}
         now = req.get("current_time_min", state.now) if replan else -1
         require(not replan or now >= state.now, "Cannot rewind clock")
@@ -249,7 +270,10 @@ def optimize(req, replan):
                 resource_sequences=sequences(plan), dropped_optional_projects=dropped,
                 accepted_opportunistic=[k for k, ids in b.orders.items()
                                         if k not in dropped and b.p[ids[0]].get("_opp")],
-                locked_activity_count=sum(x[S] <= now for x in plan.values()),
+                locked_activity_count=sum(
+                    x.get("realized_start_min", x[S]) is not None and x[S] <= now
+                    for x in plan.values()
+                ),
                 churn_score=churn(old, plan, now, profile),
                 robustness_after=metrics["robustness"],
                 self_reported_metrics=dict(metrics, robustness_est=metrics["robustness"]),
@@ -306,10 +330,16 @@ def optimize(req, replan):
                 deferred_or_dropped=result["dropped_optional_projects"],
                 robustness_before=state.report.get("robustness_est"),
             )
+        revision = next(revisions)
+        result.update(mission_revision=state.mission_revision,
+                      solve_revision=state.solve_revision, plan_revision=revision,
+                      current_time_min=max(0, now))
         result["solve_time_ms"] = round(1000 * (time.monotonic() - timer.start))
         response = JSONResponse(result)
         if time.monotonic() >= timer.end:
             raise Budget()
+        state.plan_revision = revision
+        state.exportable = True
         state.previous = old
         state.plan = plan
         state.b = b
@@ -375,7 +405,14 @@ def assess(req: dict):
         if time.monotonic() >= timer.end:
             raise Budget()
         state.report = dict(result, robustness_est=result["robustness"])
-        state.result["self_reported_metrics"] = state.report
+        state.plan_revision = next(revisions)
+        state.result.update(plan_revision=state.plan_revision,
+                            self_reported_metrics=state.report,
+                            robustness_after=result["robustness"],
+                            assignments=list(state.plan.values()),
+                            resource_sequences=sequences(state.plan),
+                            current_time_min=max(0, state.now))
+        state.exportable = True
         state.log("EVALUATE", f"{n} seeded rollouts", robustness=result["robustness"])
         return response
 
@@ -406,6 +443,7 @@ def inject_events(req):
         b = Model(d, state.override)
     state.b = b
     state.source = d
+    state.exportable = False
     state.now = now
     state.plan = plan
     state.seen.update(accepted)
@@ -525,16 +563,31 @@ def why(activity_id: str):
     return explain(state.b, state.plan, activity_id, state.profile, state.report)
 
 
+@app.get("/api/schedule/export")
+def export(mission_revision: int, plan_revision: int):
+    current = committed
+    require(current.exportable and current.mission_revision == mission_revision
+            and current.plan_revision == plan_revision, "Refresh the committed plan")
+    return current.result
+
+
 @app.get("/api/visualization/snapshot")
-def view():
-    state.active()
-    plan, metrics, history = state.preview or (state.plan, state.report, [])
+def view(previews: bool = True):
+    current = committed
+    current.active()
+    live = state
+    preview = live.preview if previews and live.mission_revision == current.mission_revision else None
+    plan, metrics, history = preview or (current.plan, current.report, [])
     return dict(
-        snapshot(state.b, plan, state.now, metrics),
+        snapshot(current.b, plan, current.now, metrics),
+        mission_revision=current.mission_revision,
+        solve_revision=live.solve_revision if preview else current.result.get("solve_revision", 0),
+        plan_revision=None if preview or not current.exportable else current.plan_revision,
+        preview=bool(preview),
         busy=mutex.locked(),
         incumbents=history,
         assignments=list(plan.values()),
-        faults=state.faults,
+        faults=current.faults,
     )
 
 
